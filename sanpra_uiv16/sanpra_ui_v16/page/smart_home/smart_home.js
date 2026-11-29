@@ -246,6 +246,21 @@ sanpra_uiv16.SmartHome = class SmartHome {
 		var kpiMeta = {};
 		kpis.forEach(function (k) { kpiMeta[k.id] = k; });
 
+		/* Nhóm 'Ưu tiên hôm nay' do server tính theo hồ sơ vai trò (api/home.py).
+		   Render riêng để người dùng thấy ngay 4 tác vụ, không lẫn vào lưới cũ. */
+		var priority = profile.priority || [];
+		var priorityIds = priority.map(function (p) { return p.id; });
+		if (priority.length) {
+			$grid.append('<div class="st-sh-priority-header">' +
+				'<span class="st-sh-priority-title">' + __("Ưu tiên hôm nay") + '</span>' +
+				'<span class="st-sh-priority-sub">' + __("4 tác vụ theo vai trò của bạn") + '</span></div>');
+			priority.forEach(function (item) {
+				if (!item || hidden.indexOf(item.id) !== -1) return;
+				var kpi = kpiMeta[item.id];
+				if (kpi) $grid.append(self._kpi_widget(kpi, item.size || kpi.size));
+			});
+		}
+
 		function panelBody(id, kind) {
 			/* Bridge id moi -> container id ma cac renderer cu da dung (js:996-1429).
 			   Khong doi container id de cac ham render cu (refresh/today/pending/...)
@@ -270,6 +285,7 @@ sanpra_uiv16.SmartHome = class SmartHome {
 		(profile.rows || []).forEach(function (row) {
 			(row || []).forEach(function (item) {
 				if (!item || hidden.indexOf(item.id) !== -1) return;
+				if (priorityIds.indexOf(item.id) !== -1) return;  // đã render ở nhóm ưu tiên
 				if (item.kind === "kpi") {
 					var kpi = kpiMeta[item.id];
 					if (kpi) $grid.append(self._kpi_widget(kpi, item.size || kpi.size));
