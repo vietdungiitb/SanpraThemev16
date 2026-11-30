@@ -280,6 +280,14 @@
         .append($('<span class="st-rail-module-label st-rail-label"></span>').text(entry.label));
       if (active) $btn.attr("aria-current", "page");
       $btn.on("click", function () {
+        /* "Tổng quan" phải mở Smart Home thuần, không có shell prefix.
+           Frappe get_route tự thêm shell hiện tại (/desk/smart_edu_core/...)
+           ⇒ shell smart_edu_core (44 item) thắng, subbar không đổi. */
+        if (entry.title === "Tổng quan" || entry.link_to === "/desk/smart-home") {
+          frappe.set_route(["smart-home"]);
+          setTimeout(syncRailHighlight, 0);
+          return;
+        }
         if (!compat.openEntry(entry)) return;
         setTimeout(syncRailHighlight, 0);
       });
