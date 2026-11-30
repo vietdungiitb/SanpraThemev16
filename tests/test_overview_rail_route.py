@@ -16,12 +16,13 @@ class OverviewRailRouteTest(unittest.TestCase):
     def test_overview_entry_uses_plain_smart_home_route(self):
         src = JS.read_text(encoding="utf-8")
         self.assertIn('frappe.set_route(["smart-home"])', src)
-        self.assertIn('Tổng quan', src)
+        self.assertIn('entry.label === "Tổng quan"', src)
+        self.assertIn('entry.url === "/desk/smart-home"', src)
 
     def test_js_cache_buster_bumped(self):
         src = HOOKS.read_text(encoding="utf-8")
-        self.assertIn("sanpra_uiv16.js?v=80", src)
-        self.assertNotIn("sanpra_uiv16.js?v=79", src)
+        self.assertIn("sanpra_uiv16.js?v=81", src)
+        self.assertNotIn("sanpra_uiv16.js?v=80", src)
 
 
 if __name__ == "__main__":
