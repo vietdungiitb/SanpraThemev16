@@ -283,7 +283,8 @@
         /* "Tổng quan" phải mở Smart Home thuần, không có shell prefix.
            Frappe get_route tự thêm shell hiện tại (/desk/smart_edu_core/...)
            ⇒ shell smart_edu_core (44 item) thắng, subbar không đổi. */
-        if (entry.title === "Tổng quan" || entry.link_to === "/desk/smart-home") {
+        if (entry.label === "Tổng quan" || entry.url === "/desk/smart-home" ||
+            entry.link_to === "/desk/smart-home") {
           frappe.set_route(["smart-home"]);
           setTimeout(syncRailHighlight, 0);
           return;
