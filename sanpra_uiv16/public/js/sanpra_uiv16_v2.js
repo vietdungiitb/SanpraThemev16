@@ -349,6 +349,12 @@
     try { localStorage.setItem("sidebar-expanded", "true"); } catch (err) {}
   }
 
+  /* Workspace is_hidden (admin đã ẩn) không được xuất hiện ở Rail lẫn
+     All Options panel — dùng chung một bộ lọc để 2 nơi không lệch nhau. */
+  function visibleWorkspacePages(pages) {
+    return (pages || []).filter(function (p) { return !p.is_hidden; });
+  }
+
   function injectIconRail() {
     /* Frappe 16.50's Dock is drawn only when the rail is off; re-ask Frappe
        whenever the layout may have changed (boot, live theme switch). */
@@ -377,7 +383,7 @@
            alone can contribute a dozen top-level workspaces, which is too
            many to show as separate rail entries. get_workspaces() already
            tags each page with its owning app; group by that instead. */
-        var pages = (message.pages || []).filter(function (page) {
+        var pages = visibleWorkspacePages(message.pages).filter(function (page) {
           return !page.parent_page;
         });
         if (!pages.length) { console.warn("[st-rail] missing: no-pages"); return; }
@@ -1428,7 +1434,9 @@
     $body.empty();
     _optionsSections = [];
 
-    if (!pages || !pages.length) {
+    pages = visibleWorkspacePages(pages);
+
+    if (!pages.length) {
       $body.html('<p class="st-op-empty">' + frappe._("No workspaces found.") + '</p>');
       return;
     }
