@@ -218,7 +218,14 @@
        View belonged to it. Show no active app here instead. */
     var route = frappe.get_route ? frappe.get_route() : [];
     var onSmartHome = route && route[0] === "smart-home";
-    var activeApp = onSmartHome ? "" : railActiveApp($rail);
+    /* Giữ module rail của Smart Edu Core trên smart-home và dùng shell compact
+       smart_edu_tong_quan — nếu không, subrail tự đóng và subbar vẫn cây 44 item. */
+    if (onSmartHome && frappe.app && frappe.app.sidebar &&
+        frappe.app.sidebar.current_module !== "smart_edu_tong_quan" &&
+        typeof frappe.app.sidebar.setup === "function") {
+      frappe.app.sidebar.setup("smart_edu_tong_quan");
+    }
+    var activeApp = onSmartHome ? "smart_edu_core" : railActiveApp($rail);
     $rail.find(".st-rail-app").each(function () {
       var appKey = String($(this).attr("data-app") || "");
       $(this).toggleClass("st-rail-active", !!appKey && appKey === activeApp);
@@ -280,6 +287,15 @@
         .append($('<span class="st-rail-module-label st-rail-label"></span>').text(entry.label));
       if (active) $btn.attr("aria-current", "page");
       $btn.on("click", function () {
+        /* "Tổng quan" phải mở Smart Home thuần, không có shell prefix.
+           Frappe get_route tự thêm shell hiện tại (/desk/smart_edu_core/...)
+           ⇒ shell smart_edu_core (44 item) thắng, subbar không đổi. */
+        if (entry.label === "Tổng quan" || entry.url === "/desk/smart-home" ||
+            entry.link_to === "/desk/smart-home") {
+          frappe.set_route(["smart-home"]);
+          setTimeout(syncRailHighlight, 0);
+          return;
+        }
         if (!compat.openEntry(entry)) return;
         setTimeout(syncRailHighlight, 0);
       });
@@ -333,6 +349,12 @@
     try { localStorage.setItem("sidebar-expanded", "true"); } catch (err) {}
   }
 
+  /* Workspace is_hidden (admin đã ẩn) không được xuất hiện ở Rail lẫn
+     All Options panel — dùng chung một bộ lọc để 2 nơi không lệch nhau. */
+  function visibleWorkspacePages(pages) {
+    return (pages || []).filter(function (p) { return !p.is_hidden; });
+  }
+
   function injectIconRail() {
     /* Frappe 16.50's Dock is drawn only when the rail is off; re-ask Frappe
        whenever the layout may have changed (boot, live theme switch). */
@@ -361,7 +383,7 @@
            alone can contribute a dozen top-level workspaces, which is too
            many to show as separate rail entries. get_workspaces() already
            tags each page with its owning app; group by that instead. */
-        var pages = (message.pages || []).filter(function (page) {
+        var pages = visibleWorkspacePages(message.pages).filter(function (page) {
           return !page.parent_page;
         });
         if (!pages.length) { console.warn("[st-rail] missing: no-pages"); return; }
@@ -1412,7 +1434,9 @@
     $body.empty();
     _optionsSections = [];
 
-    if (!pages || !pages.length) {
+    pages = visibleWorkspacePages(pages);
+
+    if (!pages.length) {
       $body.html('<p class="st-op-empty">' + frappe._("No workspaces found.") + '</p>');
       return;
     }
