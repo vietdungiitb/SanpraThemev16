@@ -218,7 +218,14 @@
        View belonged to it. Show no active app here instead. */
     var route = frappe.get_route ? frappe.get_route() : [];
     var onSmartHome = route && route[0] === "smart-home";
-    var activeApp = onSmartHome ? "" : railActiveApp($rail);
+    /* Giữ module rail của Smart Edu Core trên smart-home và dùng shell compact
+       smart_edu_tong_quan — nếu không, subrail tự đóng và subbar vẫn cây 44 item. */
+    if (onSmartHome && frappe.app && frappe.app.sidebar &&
+        frappe.app.sidebar.current_module !== "smart_edu_tong_quan" &&
+        typeof frappe.app.sidebar.setup === "function") {
+      frappe.app.sidebar.setup("smart_edu_tong_quan");
+    }
+    var activeApp = onSmartHome ? "smart_edu_core" : railActiveApp($rail);
     $rail.find(".st-rail-app").each(function () {
       var appKey = String($(this).attr("data-app") || "");
       $(this).toggleClass("st-rail-active", !!appKey && appKey === activeApp);
@@ -280,6 +287,15 @@
         .append($('<span class="st-rail-module-label st-rail-label"></span>').text(entry.label));
       if (active) $btn.attr("aria-current", "page");
       $btn.on("click", function () {
+        /* "Tổng quan" phải mở Smart Home thuần, không có shell prefix.
+           Frappe get_route tự thêm shell hiện tại (/desk/smart_edu_core/...)
+           ⇒ shell smart_edu_core (44 item) thắng, subbar không đổi. */
+        if (entry.label === "Tổng quan" || entry.url === "/desk/smart-home" ||
+            entry.link_to === "/desk/smart-home") {
+          frappe.set_route(["smart-home"]);
+          setTimeout(syncRailHighlight, 0);
+          return;
+        }
         if (!compat.openEntry(entry)) return;
         setTimeout(syncRailHighlight, 0);
       });

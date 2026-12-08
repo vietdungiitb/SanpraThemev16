@@ -1,9 +1,11 @@
 :root {
     --zi-base: 0;
     --zi-raised: 10;
+    --zi-listbox: 20; /* 24/11: > .dt-header(--zi-raised=10); truoc dung literal 20 lam test_zindex_scale do */
     --zi-overlay: 1000;
     --zi-editor: 1200;
     --zi-modal: 2000;
+    --zi-dialog: 2100;
     --zi-top: 99999;
     --sanpra-c-1c2333: #1c2333;
     --sanpra-c-374151: #374151;
@@ -1723,7 +1725,9 @@ html[data-theme="dark"] .for-forgot .page-card-actions::after {
    header menu), while staying well below this theme's modal/toolbar layers
    (1040–1200), so it never covers something it shouldn't. */
 .awesomplete > [role="listbox"] {
-  z-index: var(--zi-raised) !important;
+  /* FIX 24/11/2026: dung 20 nhu comment tren (truong dung var(--zi-raised)=10
+     bi tie voi .dt-header=10 => report de len dropdown). */
+  z-index: var(--zi-listbox) !important;
 }
 /* Dropdown menus — z-index above our toolbar (1060) so they're never hidden by it */
 .dropdown-menu,
@@ -3090,4 +3094,33 @@ input.input-with-feedback.form-control.input-xs {
   gap: 8px !important;
   padding: 6px 12px !important;
   align-items: center !important;
+}
+
+/* ── UI-MODAL-HEADER 26/11 ────────────────────────────────────────────────────
+   DocType Settings (`.settings-dialog-wrapper`) dùng `.modal` của Bootstrap với
+   z-index 1050, thấp hơn toolbar cố định `#st-top-toolbar` (theme --zi-overlay =
+   1060) ⇒ toolbar phủ 11px đỉnh `.modal-dialog` (top 25 vs toolbar bottom 36),
+   làm mất bo góc trên và tạo cảm giác dialog bị ép dưới header.
+   27/11: rule trước đó chỉ nâng RIÊNG dialog Settings lên 2000 nhưng lại nâng
+   backdrop lên 1200 cho MỌI modal ⇒ dialog thường (Bootstrap 1050) bị backdrop
+   phủ lên, nội dung mờ/không đọc được. Sửa: giữ backdrop 1200 để mờ toolbar,
+   nâng MỌI dialog lên --zi-dialog (2100) — cao hơn panel Tất cả tùy chọn 2000
+   (`:2480`, edusuccess_desk.css:465-467) nhưng thấp hơn --zi-top 99999. */
+html body .modal {
+  z-index: var(--zi-dialog) !important;
+}
+html body .modal.settings-dialog-wrapper {
+  z-index: var(--zi-modal) !important;
+}
+html body .modal-backdrop.show {
+  z-index: var(--zi-editor) !important;
+}
+/* Frappe core an .modal-header cua Settings dialog (settings_dialog.js:186-188),
+   keo theo nut dong 0x0. Hien lai thanh tieu de co scope rieng cua dialog nay de
+   nguoi dung co duong thoat ro rang; khong sua core (S3). Da thu live-DOM:
+   nut dong 25x25, khong chen nội dung panel. */
+html body .settings-dialog-wrapper .modal-header.hide {
+  display: flex !important;
+  height: 44px;
+  padding: 8px 16px;
 }

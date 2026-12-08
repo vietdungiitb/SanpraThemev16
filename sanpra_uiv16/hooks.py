@@ -19,10 +19,10 @@ web_include_js = ["/assets/sanpra_uiv16/js/login_theme.js?v=9"]
 # Query versions are bumped whenever an asset changes to invalidate browser cache.
 app_include_css = [
     "/assets/sanpra_uiv16/css/fonts.css?v=1",
-    "/assets/sanpra_uiv16/css/sanpra_uiv16.css?v=82",
+    "/assets/sanpra_uiv16/css/sanpra_uiv16.css?v=86",
     "/assets/sanpra_uiv16/css/sidebar.css?v=43",
     "/assets/sanpra_uiv16/css/command_palette.css?v=8",
-    "/assets/sanpra_uiv16/css/smart_home.css?v=16",
+    "/assets/sanpra_uiv16/css/smart_home.css?v=17",
     "/assets/sanpra_uiv16/css/notification_center.css?v=6",
     "/assets/sanpra_uiv16/css/polish.css?v=4",
     "/assets/sanpra_uiv16/css/dark_mode.css?v=18",
@@ -36,7 +36,7 @@ app_include_js = [
     "/assets/sanpra_uiv16/js/dark_mode.js?v=12",
     "/assets/sanpra_uiv16/js/personalization.js?v=1",
     "/assets/sanpra_uiv16/js/workspace_route.js?v=1",
-    "/assets/sanpra_uiv16/js/sanpra_uiv16.js?v=79",
+    "/assets/sanpra_uiv16/js/sanpra_uiv16_v2.js?v=1",
     "/assets/sanpra_uiv16/js/sidebar.js?v=4",
     "/assets/sanpra_uiv16/js/command_palette.js?v=10",
     "/assets/sanpra_uiv16/js/notification_center.js?v=4",
