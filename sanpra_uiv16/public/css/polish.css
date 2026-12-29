@@ -35,6 +35,28 @@
   --st-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.05), 0 12px 24px -6px rgba(0, 0, 0, 0.10),
                   0 32px 64px -12px rgba(0, 0, 0, 0.14);
   --st-glass-bg: color-mix(in srgb, var(--card-bg, var(--sanpra-c-fff)) 84%, transparent);
+
+  /* Migrated ERP edu tokens (aliases to sanpra-c), 2026-12-29 */
+  --edu-primary: var(--sanpra-c-059669);
+  --edu-primary-dark: var(--sanpra-c-047857);
+  --edu-dark: var(--sanpra-c-0f172a);
+  --edu-body: var(--sanpra-c-334155);
+  --edu-muted: var(--sanpra-c-64748b);
+  --edu-border: var(--sanpra-c-e2e8f0);
+  --edu-navy: var(--sanpra-c-1b3f7e);
+  --edu-link-dense: var(--sanpra-c-8a641a);
+  --edu-navy-light: var(--sanpra-c-9db8e8);
+  --edu-ink: var(--sanpra-c-192029);
+  --edu-slate-800: var(--sanpra-c-1e293b);
+  --edu-gray-900: var(--sanpra-c-232936);
+  --edu-gray-500: var(--sanpra-c-697386);
+  --edu-gray-700: var(--sanpra-c-5b6472);
+  --edu-link-dense-dark: var(--sanpra-c-755516);
+  --edu-accent-desk: var(--sanpra-c-b35200);
+  --edu-gray-100: var(--sanpra-c-f4f5f6);
+  --edu-white: var(--sanpra-c-fff);
+  --edu-slate-300: var(--sanpra-c-d1d5db);
+  --edu-form-sidebar-width: 277px;
 }
 
 html[data-theme="dark"] {
@@ -414,3 +436,747 @@ kbd {
 .list-row-head {
   letter-spacing: .04em;
 }
+
+/* ── 14. MIGRATED FROM ERP edusuccess_desk.css (2026-12-29) ── */
+/* Nguon: apps/smart_edu_core/.../edusuccess_desk.css. Chi chuyen phan theme toan cuc;
+/* phan TKB calendar (27) + TKB-TMPL drawer + UI-FORM-LAYOUT + SETUP-GUIDE giu lai ERP. */
+
+/* Source: edusuccess_desk.css lines 24-710 */
+/* ==========================================================================
+   Edusuccess Desk UI Standard - Title Case & Phan cap Giao dien Desk
+   Ap dung cho toan bo cac phan he (Desk sidebar + Workspace Sidebar).
+   --------------------------------------------------------------------------
+   Co so DOM that (Frappe v16.52, doc trong container staging):
+   - Template: frappe/.../ui/sidebar/sidebar_item.html
+   - Markup: .body-sidebar(.container) > .sidebar-item-container(.section-item?)
+     > .standard-sidebar-item(.indent?) > .item-anchor(.section-break|[href])
+     > span.sidebar-item-label + span.sidebar-item-icon[item-icon]
+   - Active state: .active-sidebar (sidebar.js addClass) — KHONG phai .active
+   - Quy tac ALL CAPS that la cua theme Sanpra: (a) DOM moi,
+     sidebar.css:219-228 (specificity (0,5,0)); (b) DOM cu,
+     sanpra_uiv16.css ~551 `.desk-sidebar .sidebar-group-title,
+     .sidebar-section-head, .standard-sidebar-section >
+     .standard-sidebar-label` (specificity (0,3,0)).
+     Mọi quy tac ben duoi deu cao hon + !important de thang theme
+     ma khong sua fork (S3). Tien to `html body` chong truong hop
+     thu tu nap CSS doi chieu.
+   ========================================================================== */
+
+/* 1. Muc cha (Section Break): Title Case + MAU NAVY + CHU DAM de phan biet.
+   Quyet dinh UI 11/2026 (user): muc cha chu DAM, muc con chu thuong.
+   Phu 2 ho DOM (dong bo TAT CA module): DOM moi (.body-sidebar, v16.52,
+   sidebar_item.html) VA DOM cu (.desk-sidebar, van render o mot so phan he):
+   quy tac ALL CAPS cu cua theme (sanpra_uiv16.css ~551):
+   `.desk-sidebar .sidebar-group-title, .sidebar-section-head,
+    .standard-sidebar-section > .standard-sidebar-label { ... uppercase }`.
+   Tien to `html body` de specificity luon thang theme bat ke thu tu nap. */
+html body .body-sidebar-container .body-sidebar .sidebar-item-container.section-item .standard-sidebar-item .item-anchor.section-break .sidebar-item-label,
+html body .body-sidebar-container .body-sidebar .sidebar-item-container.section-item .standard-sidebar-item .item-anchor:not([href]) .sidebar-item-label,
+html body .body-sidebar .sidebar-item-container.section-item .standard-sidebar-item .item-anchor.section-break .sidebar-item-label,
+html body .body-sidebar .sidebar-item-container.section-item .standard-sidebar-item .item-anchor:not([href]) .sidebar-item-label,
+html body .body-sidebar .section-break .sidebar-item-label,
+html body .desk-sidebar .sidebar-group-title,
+html body .desk-sidebar .sidebar-section-head,
+html body .desk-sidebar .standard-sidebar-section > .standard-sidebar-label {
+  text-transform: none !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--edu-navy) !important;
+  letter-spacing: 0.02em !important;
+}
+/* Dark-mode: navy goc khong doc duoc tren nen toi (pattern cua theme). */
+html[data-theme="dark"] .body-sidebar .sidebar-item-container.section-item .sidebar-item-label,
+html[data-theme="dark"] .body-sidebar .section-break .sidebar-item-label,
+html[data-theme="dark"] .desk-sidebar .sidebar-group-title,
+html[data-theme="dark"] .desk-sidebar .sidebar-section-head,
+html[data-theme="dark"] .desk-sidebar .standard-sidebar-section > .standard-sidebar-label {
+  color: var(--edu-navy-light) !important;
+}
+
+/* 2. Nghiep vu DocType cot loi: chu 13.5px, mau dam, Title Case dong nhat.
+   Phu ca DOM moi (.body-sidebar) VA DOM cu (.desk-sidebar .sidebar-item). */
+html body .body-sidebar-container .body-sidebar .standard-sidebar-item > .item-anchor[href] .sidebar-item-label,
+html body .body-sidebar .standard-sidebar-item > .item-anchor[href] .sidebar-item-label,
+html body .desk-sidebar .sidebar-item .item-label,
+html body .desk-sidebar .standard-sidebar-item .item-anchor .sidebar-item-label {
+  font-size: 13.5px !important;
+  color: var(--edu-slate-800) !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+/* 3. KHONG thut le (quyet dinh UI 11/2026): moi muc can le trai bang nhau.
+   Reset trung hoa quy tac `.indent` cua theme (chi ap dung o rail-layout):
+   theme (0,4,1)+!important, reset (0,6,1)+!important nen thang. JSON nguon
+   cung da de `indent: 0` cho moi muc (test_sidebar_khong_dung_indent khoa). */
+body.st-sidebar-layout-rail .body-sidebar-container .body-sidebar .standard-sidebar-item.indent .item-anchor,
+.body-sidebar-container .body-sidebar .standard-sidebar-item.indent .item-anchor,
+.body-sidebar .standard-sidebar-item.indent .item-anchor {
+  padding-left: 0 !important;
+}
+.body-sidebar-container .body-sidebar .standard-sidebar-item.indent .item-anchor .sidebar-item-label,
+.body-sidebar .standard-sidebar-item.indent .item-anchor .sidebar-item-label {
+  font-size: 13.5px !important;
+  color: var(--edu-slate-800) !important;
+  font-weight: 400 !important;
+}
+
+/* 4. Icon luon hien ke ca khi muc active (class that: .active-sidebar) */
+.body-sidebar-container .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-icon,
+.body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+/* 5. Khong render o vuong khi icon rong (span icon chi sinh khi co item.icon) */
+.body-sidebar .standard-sidebar-item .sidebar-item-icon:empty {
+  display: none !important;
+}
+
+/* 6. White-label: an footer promo cua vendor Sanpra o tang app (toggle TAT).
+   Co so staging-only: app vendor MIT chi yeu cau giu copyright notice trong
+   source, khong bat giu footer UI; khuyen nghi toggle thay vi xoa cung
+   (AUDIT_SANPRA_THEME_PHAN-BIEN_20261029). Production can PM-SB rieng. */
+#st-powered-by {
+  display: none !important;
+}
+
+/* 7. P0-3 (UIUX-4LINKS-20261103): link trong bang danh sach/bao cao dung mau
+   dam hon accent (#D59A28 contrast 2.29:1 tren #F5F6F8 -> fail WCAG AA).
+   --st-link = mix(accent, 70% black) ~ #8A641A (contrast 4.96:1, dat AA). */
+html body .list-row a,
+html body .list-row-col a,
+html body .dt-cell a,
+html body .frappe-list a {
+  color: var(--edu-link-dense) !important;
+}
+html body .list-row a:hover,
+html body .list-row-col a:hover,
+html body .dt-cell a:hover,
+html body .frappe-list a:hover {
+  color: var(--edu-link-dense-dark) !important;
+  opacity: 1 !important;
+}
+
+/* 8. P0-4 (UIUX-4LINKS-20261103): an footer ky thuat cua Script Report
+   (cu phap loc nang cao + "Thoi gian thuc thi") - chi la thong tin debug
+   cua framework, khong co gia tri nghiep vu cho nguoi dung cuoi. */
+/* 11. UIUX-SIDEBAR-1104: nút mở rộng sidebar luôn ôm khít mép subbar.
+   Đo thật 04/11 (1920px, staging): nút `button.sidebar-collapse-arrow`
+   (24px) là con TRỰC TIẾP của `.body-sidebar-container.expanded`
+   (relative) — KHÔNG nằm trong `.body-sidebar`, selector cũ không khớp
+   phần tử nào. Theme đặt `left:228px` cố định + `right:-12px` (left thắng)
+   → rail đổi rộng là nút lệch khỏi mép (ảnh user 11/2026). Neo
+   `right:-12px` + `left:auto`: tâm nút trùng mép ở mọi chế độ rộng. */
+html body .body-sidebar-container .sidebar-collapse-arrow {
+  left: auto !important;
+  right: -12px !important;
+}
+/* 16. FIX-SIDEBAR-EDGE-1107: `.sidebar-edge` của theme ghim `left:236px`
+   (đúng subbar mở 240px) nên khi thu gọn rail 64px vẫn ở x=116 → cách mép
+   phải 12px (đo Playwright staging 11/2026: subbar right 136, edge right
+   124; khi mở thừa 4px). Vì edge là con absolute của container relative,
+   neo `right:0` + `left:auto` để bám theo mép ở mọi chế độ rộng. Nút
+   collapse tăng 24px→28px + shadow để đủ mục tiêu chạm WCAG 2.5.8 (≥24px)
+   và có bóng nổi trên nền form. */
+html body .body-sidebar-container .sidebar-edge {
+  left: auto !important;
+  /* right:-1px phủ border-right 1px của subbar (fix-2: mép vẫn lệch trái 1px thị giác). */
+  right: -1px !important;
+  width: 10px !important;
+}
+html body .body-sidebar-container .sidebar-collapse-arrow {
+  width: 28px !important;
+  height: 28px !important;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.24) !important;
+}
+/* 17. REF-USER-FORM-1107: form User (DocType core Frappe, S3 nên chỉ CSS).
+   - max-width 1280px: không kéo dài vô hạn trên màn 1920px.
+   - Cài đặt: 2 cột khi màn ≥1400px (ảnh 11/2026: 9 field xếp 1 cột, nửa phải trống 50%).
+   - Bảng Phiên: header được xuống dòng (ảnh "Là hi…" bị cắt), hàng không cao thêm.
+   Scope hẹp [data-doctype="User"] để không ảnh hưởng DocType khác. */
+html body .form-page[data-doctype="User"] .layout-main {
+  max-width: 1280px !important;
+}
+@media (min-width: 1400px) {
+  html body .form-page[data-doctype="User"] #settings_tab .form-section .row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    column-gap: 24px !important;
+  }
+}
+html body .form-page[data-doctype="User"] .grid-heading-row .dt-cell--header .dt-cell__content {
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+}
+html body .form-page[data-doctype="User"] .grid-heading-row [data-fieldname="is_current"] {
+  min-width: 56px !important;
+}
+/* 18. REF-USER-COMPLETE-1107: tab Liên kết — chip số đếm ("99+") không xuống
+   dòng 2; nút + trên thẻ link đủ vùng chạm 32px; hàng thẻ link căn giữa. */
+html body .form-page[data-doctype="User"] .links-list .link-item-count {
+  white-space: nowrap !important;
+}
+html body .form-page[data-doctype="User"] .link-item {
+  display: flex !important;
+  align-items: center !important;
+}
+html body .form-page[data-doctype="User"] .link-item .btn,
+html body .form-page[data-doctype="User"] .link-item [class*="add-btn"] {
+  min-width: 32px !important;
+  min-height: 32px !important;
+}
+/* FORM-MAU-FIX2 (rev8): dashboard transaction links thẳng hàng mọi nhóm.
+   Nhóm không nhãn (vd Bank Transaction trên Payment Entry) vẫn render
+   .form-link-title rỗng nên link dính lên ngang hàng tiêu đề nhóm trước;
+   giữ chiều cao tối thiểu một dòng cho khung tiêu đề. Không scope theo
+   data-doctype: .form-page v16 không mang thuộc tính này (layout.js:29). */
+html body .form-documents .form-link-title {
+  min-height: 1.5em;
+}
+/* 19. FIX-PROFILE-APPS-1110 (audit §18.4 + §19): an han khoi Installed Apps
+   trong menu profile Sanpra — 10 tile chu cai vo nghia dan 4-4-2 chiem ~60% menu.
+   DOM that fork @3887315: #st-user-dropdown > #st-ud-apps > .st-ud-section-label
+   + .st-ud-apps-grid (repeat(4,1fr)). Fix cu .st-app-menu/.st-apps-grid sai
+   (APP.hasStAppsGrid=false) nen 0 tac dung. An ca cum; rail/toolbar dieu huong
+   doc lap (get_workspaces / #st-tb-app-switcher) nen khong anh huong.
+   Scope hep #st-user-dropdown: khong dung logout/profile actions. */
+html body #st-user-dropdown #st-ud-apps,
+html body #st-user-dropdown .st-ud-apps-grid,
+html body #st-user-dropdown .st-ud-section-label {
+  display: none !important;
+}
+/* 10. UIUX-FILTERBAR-1104: filter-bar gọn, đều toàn hệ thống (List view).
+   Đo thật 04/11 (Playwright 1600px, staging): input cao 36px (14px/21px +
+   pad 6px) nhưng select chỉ 28px (pad 0, line-height 16.8px) → combobox
+   lùn hơn textbox; control margin 8px + page-form pad 5px → 2 hàng lọc
+   tốn ~126px chiều cao. Scope hẹp `.layout-main-list` (chỉ List, không chạm
+   Form view) + `#page-query-report` giữ nguyên ở §9. */
+html body .layout-main-list .page-form {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+html body .layout-main-list .page-form .frappe-control {
+  margin-top: 4px !important;
+  margin-bottom: 4px !important;
+  min-height: 32px !important;
+}
+html body .layout-main-list .page-form .frappe-control input.form-control,
+html body .layout-main-list .page-form .frappe-control select.form-control {
+  height: 32px !important;
+  padding: 4px 8px !important;
+  line-height: 20px !important;
+}
+/* Nút toán tử ≈ gọn lại: pad 14px → 6px 8px (nút ~45px → ~29px) để input
+   text có thêm ~16px hiện placeholder dài ("Khóa học quan tâm" 128px).
+   Giữ nguyên chức năng/vendor, chỉ thu padding. */
+html body .layout-main-list .page-form .frappe-control .btn {
+  padding: 6px 6px !important;
+}
+html body .layout-main-list .page-form .frappe-control {
+  padding-right: 4px !important;
+}
+/* 12. UIUX-FILTERGROW-1104: filter tự giãn phủ kín hàng (List view).
+   Đo thật 04/11 (staging): `.col-md-2` cứng 150px, input còn 95px (ô có
+   nút ≈) → placeholder cắt + wrap xuống hàng bừa bãi. Cho filter co giãn
+   (tối thiểu 160px, chặn 300px) để phủ kín hàng, input luôn đủ chỗ hiện
+   chữ; section giữ wrap để màn hẹp tự xuống hàng gọn. */
+/* 21. FIX-FILTERBAR-TRIM-1108 (user 11/2026, ảnh 2-lớp chồng):
+   Hai ô filter chỉ hiện 2 ô chính nhưng DOM còn input nth(3+) ẩn gây viền
+   dưới thừa 1 hàng trống — ẩn cả hàng section + col-md-2 thừa không gây
+   trùng lặp viền. Đảm bảo không có viền/khối phụ chồng phía dưới. */
+html body .layout-main-list .page-form .standard-filter-section .frappe-control[style*="display: none"],
+html body .layout-main-list .page-form .filter-section .frappe-control[style*="display: none"] {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+}
+html body .layout-main-list .page-form .standard-filter-section,
+html body .layout-main-list .page-form .filter-section {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  height: 36px !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html body .layout-main-list .page-form .standard-filter-section .frappe-control,
+html body .layout-main-list .page-form .filter-section .frappe-control {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  align-self: center !important;
+}
+html body .layout-main-list .page-form .frappe-control.col-md-2 {
+  flex: 0 0 160px !important;
+  max-width: 160px !important;
+  min-width: 140px !important;
+  margin-right: 0 !important;
+}
+/* 20. FIX-FILTER-2BOX-1107 (user 11/2026): textbox filter chỉ hiện 2 ô chính;
+   ô còn lại đã nằm trong popup nút "Bộ lọc" (native Frappe) nên hiển thị
+   thêm chỉ gây quá tải form + không thêm tác dụng. nth-child(n+3) ẩn nút
+   "≈" đi kèm giữ nguyên ở footer card của input đầu. Giữ nút Bộ lọc/Sắp xếp. */
+html body .layout-main-list .page-form .standard-filter-section .frappe-control:nth-child(n+3),
+html body .layout-main-list .page-form .filter-section .frappe-control:nth-child(n+3) {
+  display: none !important;
+}
+html body .layout-main-list .page-form .frappe-control {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  min-height: 32px !important;
+}
+html body .layout-main-list .page-form .frappe-control input.form-control,
+html body .layout-main-list .page-form .frappe-control select.form-control {
+  height: 32px !important;
+  padding: 4px 8px !important;
+  line-height: 20px !important;
+}
+html body .layout-main-list .page-form .frappe-control .form-label {
+  display: none !important;
+}
+html body .layout-main-list .page-form .frappe-control .tooltip-content {
+  display: none !important;
+}
+/* 9. P1-5 (UIUX-PAGEFORM-1104): nhan phu filter CHI trong Script Report.
+   Frappe v16 dùng placeholder thay label (biến mất khi đã điền). Shim
+   `::before` thêm 1 dòng label 11px — nếu áp toàn Desk (`.page-form`
+   của cả List view) sẽ ép chiều cao input compact của theme Sanpra →
+   placeholder bị cắt, nhãn chồng viền (3 ảnh user 11/2026). Vì vậy scope
+   hẹp vào `#page-query-report` (ID có thật trên DOM, `.query-report` cho 0
+   match — xem AUDIT_UI_LIST_REPORT_ALIGN_20261105.md:37) — List view giữ
+   nguyên vendor, không shim. */
+html body #page-query-report .page-form .frappe-control[data-original-title]::before {
+  content: attr(data-original-title);
+  display: block;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--edu-gray-500);
+  margin-bottom: 2px;
+}
+
+/* 22. FIX-REPORT-FILTER-1111 (user 11/2026, ảnh Bảng cân đối/Sổ cái):
+   Report có 6-8 checkbox filter nhưng bar là 1 hàng nowrap → nhãn bị cắt
+   ("Với Bút toán Khóa...", "Hiện TK nhóm") và tràn ngang. Cho wrap 2 hàng,
+   checkbox 13px gọn, label wrap đủ 2 dòng thay vì cắt. Giữ nút Lọc/Sắp xếp. */
+html body #page-query-report .page-form {
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  row-gap: 6px !important;
+  column-gap: 8px !important;
+}
+html body #page-query-report .page-form .frappe-control {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+html body #page-query-report .page-form .checkbox label {
+  font-size: 13px !important;
+  white-space: normal !important;
+  line-height: 1.35 !important;
+}
+/* 14. UI-LIST-REPORT-ALIGN-1105 + FIX-FILTERBAR-1107/1109/1110:
+   filter + sort chung 1 hàng như native. Fix-1110 (user 11/2026, ảnh Chức danh):
+   bỏ khung nền card (background/border/radius) — khung tạo dải nền thừa, input
+   dính sát đáy. Bar trong suốt, input + cụm nút căn giữa dọc, 2 bên cân. */
+html body .layout-main-list .page-form {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  column-gap: 6px !important;
+  min-height: 36px !important;
+  max-height: 40px !important;
+  overflow: visible !important;
+  /* Cùng ngôn ngữ card với frappe-list bên dưới: nền trắng, viền mờ,
+     bo 12px — bar và list đồng dạng, cách nhau khe 10px (user 11/2026). */
+  background: var(--edu-white) !important;
+  border: 1px solid rgba(0, 0, 0, 0.07) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  padding: 4px 12px !important;
+  /* Tách khỏi list bên dưới: không dính sát header (ảnh user 11/2026). */
+  margin-bottom: 10px !important;
+}
+/* 23. FIX-REPORT-FILTER-20261123: #page-query-report la ID co that tren DOM
+   (probe 05/11) => specificity (1,1,2) thang cac rule `.layout-main-list`
+   (0,2,2) o tren. NEU report nam trong `.layout-main-list` (vi tri chinh xac
+   con CHUA XAC MINH — AUDIT_GIAO_DIEN_ACCOUNTING_TRAN_VIEN_20261123.md E10),
+   §22 chi dat display/flex/gap nen van bi `max-height:40px` + col-md-2:160px ep.
+   Block nay thao 2 constraint do; co scope ID nen vo hai ca khi gia thuyet sai.
+   Khong doi mau/chu/chuc nang. KHONG cham nth-child(n+3): viec hien lai con
+   phu thuoc probe DOM staging. */
+html body #page-query-report .page-form {
+  max-height: none !important;
+}
+html body #page-query-report .page-form .frappe-control.col-md-2 {
+  max-width: none !important;
+}
+html body #page-query-report .page-form .standard-filter-section,
+html body #page-query-report .page-form .filter-section {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  height: auto !important;
+}
+html body .layout-main-list .page-form .filter-selector,
+html body .layout-main-list .page-form .sort-selector {
+  margin-left: 0 !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+html body .layout-main-list .page-form .sort-selector {
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+html body .layout-main-list .page-form .sort-selector .dropdown-menu,
+html body .layout-main-list .page-form .filter-section .dropdown-menu {
+  position: absolute !important;
+  top: calc(100% + 4px) !important;
+  right: 0 !important;
+  left: auto !important;
+  max-height: 240px !important;
+  overflow-y: auto !important;
+  z-index: 1000 !important;
+  transform: none !important;
+  inset: auto 0 auto auto !important;
+}
+/* CRM-FILTER-20261124: nút Bộ lọc/Sắp xếp cùng ngôn ngữ với ô input bên trái
+   (nền trắng, viền xanh xám, chữ 14px) — theo ảnh staging 24/11 của user. */
+html body .layout-main-list .page-form .filter-selector .btn,
+html body .layout-main-list .page-form .sort-selector .btn {
+  height: 36px !important;
+  padding: 6px 12px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  background: var(--edu-white) !important;
+  border: 1px solid var(--edu-slate-300) !important;
+  border-radius: 8px !important;
+  color: var(--edu-ink) !important;
+}
+html body .layout-main-list .page-form .filter-selector .btn:hover,
+html body .layout-main-list .page-form .sort-selector .btn:hover {
+  background: var(--edu-gray-100) !important;
+}
+/* 25. LISTVIEW-POLISH-20261124: để theme tự join input + nút `≈` (sanpra_uiv16.css:3077-3088).
+   Rule cũ ép nền xám + viền cùng màu + radius 8px mọi góc ⇒ ô trông chìm và nút tách.
+   Bỏ radius ở rule cha, khai riêng rule con để giữ nối. KHÔNG đổi vị trí cụm nút
+   (justify-content: space-between ở :346 vẫn giữ nguyên theo yêu cầu user). */
+html body .layout-main-list .page-form .frappe-control .form-control {
+  background: var(--edu-white) !important;
+  border: 1px solid var(--edu-slate-300) !important;
+}
+html body .layout-main-list .page-form .frappe-control .input-group .form-control {
+  border-right: 0 !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+html body .layout-main-list .page-form .frappe-control .form-control:focus {
+  background: var(--edu-white) !important;
+  border-color: var(--st-accent, var(--edu-link-dense)) !important;
+  box-shadow: 0 0 0 3px rgba(138, 100, 27, 0.15) !important;
+}
+/* 15. UI-LIST-REPORT-ALIGN-1105: header bảng Script Report căn giữa.
+    Đo từ user 11/2026: header `SỐ LEAD`, `TỈ LỆ TRONG TỔNG (%)` căn phải, xô
+    lệch với cột chữ. Gốc: frappe-datatable v1.20.7 `style.js setColumnStyle()`
+    bơm `.dt-instance-N .dt-cell--col-i { text-align: <align> }` cho CẢ header
+    lẫn body (số → right); `frappe_datatable.scss` v16.33.0 không căn giữa
+    header. DOM thật trên staging (probe Playwright 11/2026): KHÔNG có class
+    `.query-report` (0 match) — container là `#page-query-report` > `.report-wrapper`
+    > `.datatable`. Fix: chỉ căn giữa `.dt-cell--header` (class thật từ
+    `cellmanager.js getCellHTML()`), body số giữ căn phải để dễ đọc số. */
+html body #page-query-report .datatable .dt-row-header .dt-cell--header .dt-cell__content {
+  text-align: center !important;
+  justify-content: center !important;
+}
+/* 13. UIUX-OPTIONS-PANEL-1104: Tùy chọn trên header (All Options slide-over panel).
+   Đo thật 04/11 (staging): Panel drawer `#st-options-panel` (100vh) và overlay
+   `#st-options-overlay` bị đặt cùng cấp z-index (`--zi-overlay` = 1000) với
+   thanh toolbar `#st-top-toolbar` (36px, 1000) → toolbar đè lên đỉnh drawer,
+   che khuất tiêu đề 'Tất cả tùy chọn' và nút đóng '✕' (cắt nửa chiều cao).
+   Nâng z-index theo thang chuẩn: overlay lên `--zi-editor` (1200) che toolbar,
+   panel lên `--zi-modal` (2000) nổi trên overlay.
+   Đồng thời căn hàng 'Hồ sơ giao diện' (.st-theme-profile-row) theo flex row
+   đồng bộ với các hàng Chủ đề, Mật độ, Cỡ chữ (.st-ap-row). */
+html body #st-options-overlay {
+  z-index: var(--zi-editor, 1200) !important;
+}
+html body #st-options-panel {
+  z-index: var(--zi-modal, 2000) !important;
+}
+html body #st-op-appearance .st-op-appearance-row,
+html body #st-op-appearance .st-theme-profile-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 4px 0 !important;
+}
+html body #st-op-appearance .st-op-app-label {
+  font-size: 12px !important;
+  color: var(--text-muted, var(--text-color)) !important;
+}
+html body #st-op-appearance #st-user-theme-profile {
+  width: auto !important;
+  max-width: 180px !important;
+  height: 28px !important;
+  padding: 2px 8px !important;
+  border-radius: 8px !important;
+  font-size: 11.5px !important;
+}
+/* 22. U0-SIDEBAR-EMPTY-SECTIONS: Ẩn Section Break trên Sidebar khi toàn bộ
+   link con đã bị RBAC lọc bỏ (nested-container rỗng). Chỉ match .section-item
+   vì Frappe v16 leaf link cũng có nested-container rỗng. */
+html body .body-sidebar-container .sidebar-item-container.section-item:has(> .sidebar-child-item.nested-container:empty) {
+  display: none !important;
+}
+
+/* 27. RIGHT-PANEL-RESIZE-1124: right panel form co gian duoc (drag + collapse).
+   Nguon DOM/CSS: Frappe v16.55 page.scss:135-145,218-221 + form_sidebar.scss:1-4,288-343.
+   Ghi bien tren body (inline JS thang rule mac dinh), KHONG ghi :root de khong anh huong
+   cac page khac. Moi rule resize deu co :not(:has(preview)) de nhuong handle cua core. */
+html body[data-route^="Form"] {
+  --edu-form-sidebar-width: 277px;
+}
+html body[data-route^="Form"] .layout-main {
+  position: relative;
+}
+/* Chi resize/drag tu 992px tro len; <=991px core chuyen sang overlay drawer
+   va media-breakpoint-down(sm) dat min-width:0 — khong duoc ep 240px o 390px. */
+@media (min-width: 992px) {
+html body[data-route^="Form"] .layout-main:not(:has(.attachment-preview:not(.hidden))) .layout-side-section.right {
+  width: var(--edu-form-sidebar-width) !important;
+  min-width: var(--edu-form-sidebar-width) !important;
+  max-width: none !important;
+  flex: 0 0 var(--edu-form-sidebar-width) !important;
+}
+html body[data-route^="Form"] .layout-main:not(:has(.attachment-preview:not(.hidden))) .layout-main-section-wrapper {
+  width: calc(100% - var(--edu-form-sidebar-width)) !important;
+  flex: 1 1 calc(100% - var(--edu-form-sidebar-width)) !important;
+}
+/* Xu ly rieng nhanh xl: core doi min-width thanh 38vw - --sidebar-width o 1200px. */
+@media (max-width: 1200px) {
+  html body[data-route^="Form"] .layout-main:not(:has(.attachment-preview:not(.hidden))) .layout-side-section.right {
+    min-width: var(--edu-form-sidebar-width) !important;
+  }
+}
+}
+/* Collapse khong duoc de dai trong: form chiem 100% chieu ngang. */
+html body[data-route^="Form"] .layout-main:has(.layout-side-section.hide-sidebar) .layout-main-section-wrapper,
+html body[data-route^="Form"] .layout-main:has(.layout-side-section[style*="display: none"]) .layout-main-section-wrapper,
+html body[data-route^="Form"].no-sidebar .layout-main-section-wrapper {
+  width: 100% !important;
+  flex: 1 1 100% !important;
+}
+html body[data-route^="Form"] .layout-side-section.right .form-sidebar {
+  width: 100% !important;
+}
+/* Nhan metadata dai tu dong xuong dong thay vi bi cat giua chu. */
+html body[data-route^="Form"] .layout-side-section.right .sidebar-meta-details,
+html body[data-route^="Form"] .layout-side-section.right .modified-by,
+html body[data-route^="Form"] .layout-side-section.right .created-by {
+  overflow-wrap: anywhere !important;
+}
+/* Handle nam o .layout-main (on dinh, khong bi page.sidebar.empty() xoa). */
+html body[data-route^="Form"] .edu-form-sidebar-resize-handle {
+  position: absolute;
+  top: 0;
+  right: calc(var(--edu-form-sidebar-width) - 5px);
+  width: 10px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 5;
+  background: transparent;
+  touch-action: none;
+}
+html body[data-route^="Form"] .edu-form-sidebar-resize-handle::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 4px;
+  width: 2px;
+  height: 60%;
+  border-radius: 2px;
+  background: var(--border-color, var(--edu-accent-desk));
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+html body[data-route^="Form"] .edu-form-sidebar-resize-handle:hover::after,
+html body[data-route^="Form"] .edu-form-sidebar-resize-handle:focus-visible::after,
+html body.edu-form-sidebar-resizing .edu-form-sidebar-resize-handle::after {
+  opacity: 1;
+}
+html body[data-route^="Form"] .edu-form-sidebar-resize-handle:focus-visible {
+  outline: 2px solid var(--accent, var(--edu-accent-desk));
+  outline-offset: 1px;
+}
+html body.edu-form-sidebar-resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+html body[data-route^="Form"] .layout-main:has(.attachment-preview:not(.hidden)) .edu-form-sidebar-resize-handle,
+html body[data-route^="Form"] .layout-main:has(.layout-side-section.hide-sidebar) .edu-form-sidebar-resize-handle {
+  display: none !important;
+}
+/* Collapse dung chung co che inline display:none voi Toggle Sidebar cua core
+   (toolbar.js setup_sidebar_toggle -> jQuery .toggle()). Handle van o la, dua ve
+   mep phai de nhap doi mo lai — khong bien mat nhu phien ban truoc. */
+html body[data-route^="Form"] .layout-main:has(.layout-side-section[style*="display: none"]) .edu-form-sidebar-resize-handle {
+  right: 0 !important;
+}
+/* <=991px: core chuyen sang overlay drawer; khong drag o day (40vw < min 240). */
+@media (max-width: 991px) {
+  html body[data-route^="Form"] .edu-form-sidebar-resize-handle {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body[data-route^="Form"] .edu-form-sidebar-resize-handle::after {
+    transition: none !important;
+  }
+}
+/* 24. FIX-REPORTFILTER-20261123 — grid filter 4/2/1 + z-order (phần còn lại sau PR #1459).
+   origin/dev đã retire `.query-report` và tháo max-height/160px (§23 tại :361-380)
+   nhưng vẫn giữ `.page-form` display:flex ⇒ các filter dàn 1 cột dài. Chuyển sang
+   grid với selector ID có thật; DỒNG THỜI nâng stacking context (core report.scss:7-9
+   để z-index:5) và listbox (theme 0c2158 tie 10 với .dt-header) lên 30.
+   Không đổi màu/chữ/chức năng; không đụng core/theme (S3). */
+html body #page-query-report .page-form {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  column-gap: 12px !important;
+  row-gap: 6px !important;
+  align-items: end !important;
+  z-index: 30 !important; /* > theme --zi-raised 10; < --zi-overlay 1000 */
+}
+html body #page-query-report .page-form .form-group,
+html body #page-query-report .page-form .frappe-control {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-right: 8px !important; /* reset core report.scss:11-14 padding 0 16px 0 0 */
+}
+/* Cụm Filter/Sort không được chiếm track của 4 filter (review O5). */
+html body #page-query-report .page-form .filter-selector,
+html body #page-query-report .page-form .sort-selector,
+html body #page-query-report .page-form .filter-section {
+  grid-column: 1 / -1 !important;
+  justify-self: end !important;
+  margin-left: 0 !important;
+}
+html body #page-query-report .awesomplete > [role="listbox"] {
+  z-index: 30 !important;
+}
+/* Fallback nếu theme append listbox ra body (cần xác nhận bằng probe T0). */
+html body[data-page-route="query-report"] .awesomplete > [role="listbox"] {
+  z-index: 30 !important;
+}
+@media (max-width: 1366px) {
+  html body #page-query-report .page-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 768px) {
+  html body #page-query-report .page-form {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* 28. REPORT-UIFIX-20261218: Select filter thấp hơn Input 4px (đo staging:
+   select 32px so với input 36px) nên grid align-items:end đẩy xuống,
+   nhãn ::before chạm viền trên của ô. Ép select cao bằng input trong
+   query-report để control cao bằng nhau. */
+html body #page-query-report .page-form select.form-control {
+  height: 36px !important;
+}
+/* Placeholder cua Select la DIV.placeholder do Frappe dat absolute theo
+   control chua co shim nhan §9; shim them ~15px phia tren nen placeholder
+   lech len tren, chu to de len vien tren cua o. Day xuong bang shim. */
+html body #page-query-report .page-form .frappe-control[data-fieldtype="Select"] .placeholder {
+  top: 18px !important;
+}
+
+/* 26. LISTVIEW-POLISH-20261124: danh sách compact 59px -> ~48px.
+   Theme da dat min-height:36px (sanpra_uiv16.css:925) nen giam padding khong mat touch target. */
+html body .layout-main-list .list-row {
+  padding: 3px 12px !important;
+}
+
+/* EDUSUCCESS-WORKSPACE-REFINE — Desk Workspace (M1/M2). Selector da DOI CHIEU DOM
+   THAT staging 24/11 (.widget.links-widget-box / .widget.number-widget-box) — khong
+   dung selector cu tu source vi site chay class khac.
+   Khong override mau .link-item: core da co hover/focus-visible, do xanh #B35200.
+   THEO YEU CAU USER 24/11: card CUNG CHIEU CAO trong cung hang (stretch) — khong
+   thu theo noi dung vi de lo khoang trong nen xau o cac card it link. */
+/* YEU CAU USER 24/11: de core Frappe tu stretch cac ce-block trong cung hang
+   (card bang chieu cao card lon nhat). Moi override align-items/height o day deu
+   lam hu: flex-start+auto => card lech, stretch/all => SVG chart khong render. */
+
+#editorjs.desk-page .widget.number-widget-box .widget-content .number {
+  font-variant-numeric: tabular-nums;
+}
+/* /EDUSUCCESS-WORKSPACE-REFINE */
+
+/* Source: edusuccess_desk.css lines 814-862 */
+/* PM-SB-116 - color-contrast: override mau Sanpra thieu tuong phan (axe serious). */
+html body .st-sg-step.done,
+html body .st-sh-date,
+html body .st-sh-build-widget small {
+    color: var(--edu-gray-900) !important;
+}
+/* PM-SB-116 — color-contrast: text muted (axe serious). */
+html body .text-muted {
+    color: var(--edu-gray-900) !important;
+}
+
+/* PM-SB-116 — color-contrast: section head (axe serious). */
+html body #st-op-appearance .st-op-section-head span,
+html body .st-op-section-head > span {
+    color: var(--edu-gray-900) !important;
+}
+
+/* PM-SB-116 — color-contrast: notification action button (axe serious). */
+html body .st-notif-action-btn {
+    color: var(--edu-gray-900) !important;
+}
+
+/* PM-SB-116 — color-contrast: notification tab (axe serious). */
+html body .st-notif-tab {
+    color: var(--edu-gray-900) !important;
+}
+
+/* CONTRAST-697386 — axe FAIL 7 nodes st-sh-* (B3 AGREE #5B6472: 5.53/5.52 >= 4.5).
+   Scope hep st-sh-*; CSS goc thuoc theme vendor (S3 cam sua) nen override tai day. */
+html body .st-sh-priority-sub,
+html body .st-sh-ops-cap {
+    color: var(--edu-gray-700) !important;
+}
+
+/* THEME-T11 2026-11-30 — khoảng cách field trong modal (đo runtime staging:
+   .form-section padding 0px 24px, .frappe-control margin 0px->12px, nút đóng 25x25->44x44).
+   Scope hẹp .modal; không !important cho margin/close (đã đủ specificity),
+   padding top cần !important vì fork/core reset top/bottom về 0. */
+html body .modal .form-section {
+  padding: 20px 24px !important;
+}
+html body .modal .frappe-control {
+  margin-bottom: 12px;
+}
+html body .modal .modal-header .btn-modal-close {
+  min-width: 44px;
+  min-height: 44px;
+}
+/* /THEME-T11 */
