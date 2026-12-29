@@ -1143,3 +1143,53 @@ html body .modal .modal-header .btn-modal-close {
   min-height: 44px;
 }
 /* /THEME-T11 */
+
+/* ── 15. PHASE 1 — LIST SELECTED/FOCUS + FILTER CHIP (PM-SB-174, 2026-12-29) ── */
+/* Nen chon tinh: fallback khi theme_engine tat/khong phat runtime; token/fallback
+   khop theme_engine.py:1205 de khong drift khi engine chay (rule engine nap sau thang).
+   Selected tinh cho datatable/grid; list view chuan chon qua checkbox (rule duoi). */
+.list-row.list-row--selected,
+.dt-row--highlight,
+.grid-row.selected {
+  background-color: var(--st-row-selected, color-mix(in srgb, var(--st-accent) 12%, transparent)) !important;
+}
+
+/* List view chuan: checkbox la input .list-row-checkbox, row khong co class selected.
+   !important co chu dich: hover sanpra_uiv16.css:982-985 cung !important.
+   Selector con .list-row: nen .list-row (sanpra_uiv16.css:937) phu kin container,
+   thieu selector con thi nen chon bi nen hang che khi hover. */
+.list-row-container:has(.list-row-checkbox:checked),
+.list-row-container:has(.list-row-checkbox:checked) .list-row {
+  background-color: var(--st-row-selected, color-mix(in srgb, var(--st-accent) 12%, transparent)) !important;
+}
+
+/* Focus ban phim: chi mot co che box-shadow inset (specificity (0,2,0) thang
+   :focus-visible toan cuc (0,1,0) o §5), khong outline, khong :focus-within inset. */
+.list-row-container:focus-visible {
+  box-shadow: inset 0 0 0 var(--st-focus-width, 3px) color-mix(in srgb, var(--st-focus, var(--st-accent)) 42%, transparent);
+}
+
+/* UNUSED-BY-DESIGN (B3-A): chua gan vao be mat Desk nao o Phase 1; presence-only. */
+.st-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--st-radius-pill);
+  border: 1px solid var(--st-border);
+  background: var(--st-card-bg);
+  color: var(--st-text);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.st-filter-chip:hover {
+  border-color: var(--st-focus, var(--st-accent));
+}
+.st-filter-chip:focus-visible {
+  box-shadow: 0 0 0 var(--st-focus-width, 3px) color-mix(in srgb, var(--st-focus, var(--st-accent)) 35%, transparent);
+}
+.st-filter-chip.active {
+  background: var(--st-accent);
+  border-color: var(--st-accent);
+  color: var(--st-btn-primary-text, var(--sanpra-c-fff));
+}
