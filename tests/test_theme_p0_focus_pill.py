@@ -138,7 +138,7 @@ class ThemeP0FocusPillTest(unittest.TestCase):
 
     def test_hooks_bump_versions(self):
         self.assertRegex(self.hooks, r"sanpra_uiv16\.css\?v=88\b")
-        self.assertRegex(self.hooks, r"polish\.css\?v=7\b")
+        self.assertRegex(self.hooks, r"polish\.css\?v=8\b")
         self.assertRegex(self.hooks, r"dark_mode\.css\?v=19\b")
 
 
