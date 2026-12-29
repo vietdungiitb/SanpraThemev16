@@ -87,8 +87,8 @@ class ThemeP1ListChipTest(unittest.TestCase):
         self.assertIsNone(re.search(r"#[0-9a-fA-F]{3,8}\b", self.p1_nc))
 
     def test_hooks_polish_v8(self):
-        self.assertIn("polish.css?v=8", self.hooks)
-        self.assertLess(self.hooks.index("polish.css?v=8"), self.hooks.index("dark_mode.css"))
+        self.assertIn("polish.css?v=9", self.hooks)
+        self.assertLess(self.hooks.index("polish.css?v=9"), self.hooks.index("dark_mode.css"))
 
 
 if __name__ == "__main__":
