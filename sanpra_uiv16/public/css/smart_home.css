@@ -172,11 +172,11 @@
   align-items: baseline;
   gap: 12px;
   padding: 2px 2px 8px;
-  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  border-bottom: 1px solid var(--border-color, var(--sanpra-c-e2e8f0));
   margin-bottom: -4px;
 }
-.st-sh-priority-title { font-weight: 700; font-size: 1.05rem; color: var(--text-color, #0f172a); }
-.st-sh-priority-sub { font-size: 0.82rem; color: var(--text-muted, #64748b); }
+.st-sh-priority-title { font-weight: 700; font-size: 1.05rem; color: var(--text-color, var(--sanpra-c-0f172a)); }
+.st-sh-priority-sub { font-size: 0.82rem; color: var(--text-muted, var(--sanpra-c-64748b)); }
 @media (max-width: 480px) {
   .st-sh-priority-header { flex-direction: column; gap: 2px; }
 }

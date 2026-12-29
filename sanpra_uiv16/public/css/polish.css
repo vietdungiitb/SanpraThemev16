@@ -21,6 +21,12 @@
   --st-accent-15: color-mix(in srgb, var(--st-accent) 15%, transparent);
   --st-accent-30: color-mix(in srgb, var(--st-accent) 30%, transparent);
 
+  /* Status pill ink tokens (derived, no hex) */
+  --st-success-ink: color-mix(in srgb, var(--st-success) 78%, black);
+  --st-error-ink: color-mix(in srgb, var(--st-error) 78%, black);
+  --st-warning-ink: color-mix(in srgb, var(--st-warning) 78%, black);
+  --st-info-ink: color-mix(in srgb, var(--st-info) 78%, black);
+
   /* Surfaces */
   --st-card-border: rgba(0, 0, 0, 0.07);
   --st-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.03);
@@ -383,4 +389,28 @@ kbd {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ── 13. STATUS & LIST REFINEMENT (2026-12-29) ──────────────── */
+/* Pill: higher contrast text via derived ink tokens (no new hex). */
+.indicator-pill.green,
+.badge-success  { background: color-mix(in srgb, var(--st-success) 16%, transparent) !important; color: var(--st-success-ink) !important; }
+.indicator-pill.red,
+.badge-danger   { background: color-mix(in srgb, var(--st-error) 16%, transparent) !important; color: var(--st-error-ink) !important; }
+.indicator-pill.orange,
+.indicator-pill.yellow,
+.badge-warning  { background: color-mix(in srgb, var(--st-warning) 16%, transparent) !important; color: var(--st-warning-ink) !important; }
+.indicator-pill.blue,
+.indicator-pill.cyan,
+.badge-info     { background: color-mix(in srgb, var(--st-info) 16%, transparent) !important; color: var(--st-info-ink) !important; }
+
+/* Primary button focus ring uses accent token. */
+.btn-primary:focus-visible,
+.btn.btn-primary:focus-visible {
+  box-shadow: 0 0 0 3px var(--st-accent-30);
+}
+
+/* List header letter-spacing refinement (only attr not already in main). */
+.list-row-head {
+  letter-spacing: .04em;
 }
