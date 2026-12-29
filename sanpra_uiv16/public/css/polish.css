@@ -22,10 +22,10 @@
   --st-accent-30: color-mix(in srgb, var(--st-accent) 30%, transparent);
 
   /* Status pill ink tokens (derived, no hex) */
-  --st-success-ink: color-mix(in srgb, var(--st-success) 78%, black);
-  --st-error-ink: color-mix(in srgb, var(--st-error) 78%, black);
-  --st-warning-ink: color-mix(in srgb, var(--st-warning) 78%, black);
-  --st-info-ink: color-mix(in srgb, var(--st-info) 78%, black);
+  --st-success-ink: color-mix(in srgb, var(--st-success) 65%, black);
+  --st-error-ink: color-mix(in srgb, var(--st-error) 65%, black);
+  --st-warning-ink: color-mix(in srgb, var(--st-warning) 65%, black);
+  --st-info-ink: color-mix(in srgb, var(--st-info) 65%, black);
 
   /* Surfaces */
   --st-card-border: rgba(0, 0, 0, 0.07);

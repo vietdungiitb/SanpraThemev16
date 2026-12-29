@@ -108,8 +108,12 @@ class ThemeEngineTest(unittest.TestCase):
                 self.assertIn(selector, runtime_css)
             for css in (static_css, runtime_css):
                 self.assertIn(f"--indicator-color: var({token})", css)
-                self.assertIn(f"color: var({token}) !important", css)
-                self.assertIn(f"color-mix(in srgb,var({token}) 12%,transparent)", css)
+            # Static stylesheet keeps the original 12% + semantic color;
+            # runtime (st-dynamic-theme) is the source of truth after fix.
+            self.assertIn(f"color: var({token}) !important", static_css)
+            self.assertIn(f"color-mix(in srgb,var({token}) 12%,transparent)", static_css)
+            self.assertIn(f"color: var({token}-ink) !important", runtime_css)
+            self.assertIn(f"color-mix(in srgb,var({token}) 16%,transparent)", runtime_css)
 
     def test_non_sticky_toolbar_is_still_removed_from_flex_layout(self):
         config = dict(ENGINE.DEFAULT_CONFIG)
