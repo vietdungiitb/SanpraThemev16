@@ -1259,20 +1259,20 @@ body.st-has-toolbar .page-container {{ padding-top: var(--st-header-height) !imp
 .indicator.red,.indicator-pill.red,.badge-danger,.alert-danger {{ --indicator-color: var(--st-error); }}
 .indicator.blue,.indicator.cyan,.indicator-pill.blue,.indicator-pill.cyan,.badge-info,.alert-info {{ --indicator-color: var(--st-info); }}
 .indicator-pill.green,.badge-success {{
-  background-color: color-mix(in srgb,var(--st-success) 12%,transparent) !important;
-  color: var(--st-success) !important;
+  background-color: color-mix(in srgb,var(--st-success) 16%,transparent) !important;
+  color: var(--st-success-ink) !important;
 }}
 .indicator-pill.orange,.indicator-pill.yellow,.badge-warning {{
-  background-color: color-mix(in srgb,var(--st-warning) 12%,transparent) !important;
-  color: var(--st-warning) !important;
+  background-color: color-mix(in srgb,var(--st-warning) 16%,transparent) !important;
+  color: var(--st-warning-ink) !important;
 }}
 .indicator-pill.red,.badge-danger {{
-  background-color: color-mix(in srgb,var(--st-error) 12%,transparent) !important;
-  color: var(--st-error) !important;
+  background-color: color-mix(in srgb,var(--st-error) 16%,transparent) !important;
+  color: var(--st-error-ink) !important;
 }}
 .indicator-pill.blue,.indicator-pill.cyan,.badge-info {{
-  background-color: color-mix(in srgb,var(--st-info) 12%,transparent) !important;
-  color: var(--st-info) !important;
+  background-color: color-mix(in srgb,var(--st-info) 16%,transparent) !important;
+  color: var(--st-info-ink) !important;
 }}
 body:has(.for-login),body:has(.for-forgot),body:has(.for-email-login) {{
   background-color: var(--st-login-bg) !important; {bg_image}
