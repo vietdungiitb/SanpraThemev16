@@ -205,3 +205,149 @@ def test_pill_contrast_6_mau_light_dark():
         if ratio < MIN_CONTRAST
     ]
     assert not bad, "pill contrast duoi AA: " + "; ".join(bad)
+
+
+# --- Phase 2 PM-SB-174: breadcrumb/page-head light+dark (nen hieu dung) ---
+# Resolver tach scope (B3-B): _resolve_css_color() lay match dau tien nen sai
+# voi token khai bao ca light lan dark (--st-text o :root light va o block
+# [data-theme="dark"] rieng). Cac cap dark duoi day resolve dung block dark,
+# roi giai var(--sanpra-c-*) sang hex.
+def _selector_blocks(css, selector):
+    blocks = []
+    for m in re.finditer(re.escape(selector) + r"\s*\{", css):
+        depth, i = 0, m.end() - 1
+        start = i + 1
+        while i < len(css):
+            if css[i] == "{":
+                depth += 1
+            elif css[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            i += 1
+        blocks.append(css[start:i])
+    return blocks
+
+
+def _norm_hex(value):
+    return _rgb_to_hex(_hex_to_rgb(value))
+
+
+def _resolve_scoped(css, selector, var_name):
+    values = []
+    for blk in _selector_blocks(css, selector):
+        values += re.findall(re.escape(var_name) + r"\s*:\s*([^;]+);", blk)
+    assert values, f"khong tim thay {var_name} trong block {selector}"
+    val = values[-1].strip()  # block sau ghi de block truoc (vd 3 :root)
+    m = re.fullmatch(r"var\((--sanpra-c-[0-9a-fA-F]+)\)", val)
+    if m:
+        return _norm_hex("#" + m.group(1)[len("--sanpra-c-"):])
+    m = re.fullmatch(r"var\((--[\w-]+)\)", val)
+    if m:
+        return _resolve_scoped(css, selector, m.group(1))
+    assert re.fullmatch(r"#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?", val), (
+        f"{var_name} trong {selector} khong phai hex/var don: {val!r}"
+    )
+    return _norm_hex(val)
+
+
+def _dark_gradient_ends(main_css, dark_css):
+    # Nen page-head dark hieu dung: gradient thang o dark_mode.css
+    # (.desk-page/.layout-main-section > .page-head, (0,3,1) nap sau thang
+    # gradient brand o sanpra_uiv16.css cung specificity) — lay 2 bien tu rule.
+    m = re.search(
+        r"linear-gradient\(120deg,\s*var\((--[\w-]+)\)\s*0%,\s*var\((--[\w-]+)\)\s*100%\)",
+        dark_css,
+    )
+    assert m, "khong tim thay gradient page-head dark hieu dung trong dark_mode.css"
+    return [_resolve_scoped(main_css, '[data-theme="dark"]', v) for v in m.groups()]
+
+
+def _dark_container_alpha(main_css):
+    m = re.search(
+        r'html\[data-theme="dark"\][^{]*\.breadcrumb-area[^{]*\{[^}]*?'
+        r"rgba\(\s*255\s*,\s*255\s*,\s*255\s*,\s*([\d.]+)\s*\)",
+        main_css,
+        re.S,
+    )
+    assert m, "khong tim thay mau container breadcrumb dark rgba(255,255,255,a)"
+    return float(m.group(1))
+
+
+def _dark_title_color(main_css):
+    # Title dark hieu dung la #fff: selector scoped (0,4,1) o sanpra_uiv16.css
+    # thang dark_mode.css (0,3,1) du nap truoc (plan muc 1, B3-A).
+    m = re.search(
+        r'html\[data-theme="dark"\][^{]*\.page-head \.page-title[^{]*\{[^}]*?'
+        r"color:\s*var\((--[\w-]+)\)",
+        main_css,
+        re.S,
+    )
+    assert m, "khong tim thay mau title dark hieu dung"
+    var = m.group(1)
+    if var.startswith("--sanpra-c-"):
+        return _norm_hex("#" + var[len("--sanpra-c-"):])
+    return _resolve_scoped(main_css, '[data-theme="dark"]', var)
+
+
+def _blend_alpha(fg_hex, bg_hex, alpha):
+    # Kenh hieu dung = alpha*fg + (1-alpha)*nen (plan 2.1).
+    fg, bg = _hex_to_rgb(fg_hex), _hex_to_rgb(bg_hex)
+    return _rgb_to_hex(tuple(alpha * a + (1 - alpha) * b for a, b in zip(fg, bg)))
+
+
+def _pagehead_contrast_rows():
+    engine = load_engine()
+    main_css = (CSS_DIR / "sanpra_uiv16.css").read_text(encoding="utf-8")
+    dark_css = (CSS_DIR / "dark_mode.css").read_text(encoding="utf-8")
+    ends = _dark_gradient_ends(main_css, dark_css)
+    rows = []
+    # (a) light breadcrumb: --st-text-muted (scope :root) tren trang #FFFFFF.
+    fg = _resolve_scoped(main_css, ":root", "--st-text-muted")
+    rows.append(("light-breadcrumb", fg, "#FFFFFF", engine.contrast_ratio(fg, "#FFFFFF")))
+    # (b) dark breadcrumb span/a: --st-text (scope dark) tren ca 2 dau gradient.
+    fg_dark = _resolve_scoped(main_css, '[data-theme="dark"]', "--st-text")
+    for end in ends:
+        rows.append((f"dark-breadcrumb@{end}", fg_dark, end, engine.contrast_ratio(fg_dark, end)))
+    # (c) dark container: rgba(255,255,255,a) blend tren tung dau, so voi chinh dau do.
+    alpha = _dark_container_alpha(main_css)
+    for end in ends:
+        eff = _blend_alpha("#FFFFFF", end, alpha)
+        rows.append((f"dark-container@{end}", eff, end, engine.contrast_ratio(eff, end)))
+    # (d) page title: light --st-text tren trang; dark mau hieu dung tren 2 dau.
+    fg_lt = _resolve_scoped(main_css, ":root", "--st-text")
+    rows.append(("light-title", fg_lt, "#FFFFFF", engine.contrast_ratio(fg_lt, "#FFFFFF")))
+    fg_dt = _dark_title_color(main_css)
+    for end in ends:
+        rows.append((f"dark-title@{end}", fg_dt, end, engine.contrast_ratio(fg_dt, end)))
+    return rows
+
+
+def _assert_pagehead_rows(prefix):
+    rows = [r for r in _pagehead_contrast_rows() if r[0].startswith(prefix)]
+    assert rows, f"khong co hang nao voi prefix {prefix!r}"
+    for label, fg_hex, bg_hex, ratio in rows:
+        print(f"{label:24} fg={fg_hex} bg={bg_hex} {ratio:.2f}:1")
+    bad = [
+        f"{label}: {ratio:.2f}:1 (< {MIN_CONTRAST})"
+        for label, _fg, _bg, ratio in rows
+        if ratio < MIN_CONTRAST
+    ]
+    assert not bad, "page-head contrast duoi AA: " + "; ".join(bad)
+
+
+def test_p2_light_breadcrumb_muted_tren_trang():
+    _assert_pagehead_rows("light-breadcrumb")
+
+
+def test_p2_dark_breadcrumb_text_tren_2_dau_gradient():
+    _assert_pagehead_rows("dark-breadcrumb@")
+
+
+def test_p2_dark_container_alpha_blend_tren_2_dau_gradient():
+    _assert_pagehead_rows("dark-container@")
+
+
+def test_p2_page_title_light_dark_tren_nen_hieu_dung():
+    _assert_pagehead_rows("light-title")
+    _assert_pagehead_rows("dark-title@")

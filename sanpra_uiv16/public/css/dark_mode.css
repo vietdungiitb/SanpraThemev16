@@ -193,11 +193,6 @@ html[data-theme="dark"] .layout-side-section .sidebar-wrapper {
 }
 
 /* ── Page Head ───────────────────────────────────────────────── */
-html[data-theme="dark"] .page-head {
-  background-color: var(--st-card-bg) !important;
-  border-bottom-color: rgba(255,255,255,0.06) !important;
-}
-
 html[data-theme="dark"] .page-head .page-title,
 html[data-theme="dark"] .page-head .title-text,
 html[data-theme="dark"] .page-head .breadcrumb-area span,
