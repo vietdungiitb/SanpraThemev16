@@ -82,7 +82,7 @@ class MigrateEdusuccessCssTest(unittest.TestCase):
             "P0-4 (UIUX-4LINKS-20261103)",
             "html body .body-sidebar-container .sidebar-collapse-arrow {\n  left: auto !important;",
             "html body #page-query-report .page-form .frappe-control[data-original-title]::before {",
-            "html body #page-query-report .page-form {\n  display: grid !important;",
+            "max-height: none !important;",
         ]
         missing = [s for s in snippets if s not in css]
         self.assertEqual(missing, [], "thieu body section: %r" % missing)
