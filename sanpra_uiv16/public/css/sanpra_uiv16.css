@@ -366,7 +366,7 @@ textarea,
   --st-primary-hover:    var(--st-accent-600);
   --st-primary-light:    color-mix(in srgb, var(--st-accent) 12%, white);
   --st-primary-gradient: linear-gradient(135deg, var(--st-accent) 0%, var(--st-accent-600) 100%);
-  --st-shadow-glow:      0 0 0 3px color-mix(in srgb, var(--st-accent) 20%, transparent);
+  --st-shadow-glow:      0 0 0 var(--st-focus-width, 3px) color-mix(in srgb, var(--st-focus, var(--st-accent)) 20%, transparent);
 
   /* Text */
   --st-sidebar-text:       var(--sanpra-c-1c2333);
@@ -694,7 +694,7 @@ header.navbar {
 .navbar .search-bar input:focus,
 .navbar .global-search-input:focus {
   background: rgba(255,255,255,0.2) !important;
-  border-color: var(--st-accent) !important;
+  border-color: var(--st-focus, var(--st-accent)) !important;
   box-shadow: var(--st-shadow-glow) !important;
 }
 .navbar .search-bar input::placeholder,
@@ -815,7 +815,7 @@ button.btn-primary:active,
 input:focus,
 textarea:focus,
 select:focus {
-  border-color: var(--st-accent) !important;
+  border-color: var(--st-focus, var(--st-accent)) !important;
   box-shadow: var(--st-shadow-glow) !important;
   outline: none;
 }
@@ -862,8 +862,8 @@ html:not([data-theme="dark"]) input[type="date"]:focus,
 html:not([data-theme="dark"]) input[type="time"]:focus,
 html:not([data-theme="dark"]) select:focus,
 html:not([data-theme="dark"]) textarea:focus {
-  border-color: var(--st-accent) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--st-accent) 16%, transparent) !important;
+  border-color: var(--st-focus, var(--st-accent)) !important;
+  box-shadow: var(--st-shadow-glow) !important;
   outline: none !important;
 }
 /* Frappe Select/Link dropdown control wrapper — needs border on the wrapper too */
@@ -1225,9 +1225,9 @@ html[data-theme="dark"] .desk-page > .page-head .st-breadcrumb {
 .indicator-pill.blue,
 .indicator-pill.cyan,
 .badge-info     { --indicator-color: var(--st-info); background: color-mix(in srgb,var(--st-info) 12%,transparent) !important; color: var(--st-info) !important; }
-.indicator-pill.purple { background: rgba(139,92,246,0.12) !important; color: var(--sanpra-c-7c3aed) !important; }
+.indicator-pill.purple { background: color-mix(in srgb, var(--sanpra-c-7c3aed) 14%, transparent) !important; color: var(--st-purple-ink) !important; }
 .indicator-pill.gray,
-.indicator-pill.grey   { background: rgba(107,114,128,0.1) !important; color: var(--sanpra-c-4b5563) !important; }
+.indicator-pill.grey   { background: color-mix(in srgb, var(--sanpra-c-6b7280) 14%, transparent) !important; color: var(--st-gray-ink) !important; }
 
 /* ── MODAL / DIALOG GRADIENT HEADER ──────────────────────────── */
 .modal-header {
@@ -2558,7 +2558,7 @@ html[data-theme="dark"] .st-ud-app-ver {
   transition: border-color var(--st-transition);
 }
 #st-options-search:focus {
-  border-color: var(--st-accent);
+  border-color: var(--st-focus, var(--st-accent));
   box-shadow: var(--st-shadow-glow);
 }
 

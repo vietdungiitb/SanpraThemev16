@@ -108,3 +108,100 @@ def test_python_khong_con_fallback_cam_legacy():
     rel = "sanpra_uiv16/sanpra_ui_v16/doctype/theme_settings/theme_settings.py"
     text = (ROOT / rel).read_text(encoding="utf-8")
     assert "#F57C00" not in text, f"{rel} con fallback #F57C00"
+
+# --- Phase 0 PM-SB-174: contrast 6 pill light/dark (nen hieu dung + ink token) ---
+PILL_BG_RE = re.compile(
+    r"background:\s*color-mix\(in srgb,\s*var\((--[\w-]+)\)\s*(\d+)%,\s*transparent\)"
+)
+INK_DECL_RE = re.compile(
+    r"(--st-(?:success|error|warning|info|purple|gray)-ink)\s*:\s*"
+    r"color-mix\(in srgb,\s*var\((--[\w-]+)\)\s*(\d+)%,\s*(black|white)\)"
+)
+
+
+def _hex_to_rgb(value):
+    v = value.lstrip("#")
+    if len(v) == 3:
+        v = "".join(c * 2 for c in v)
+    return tuple(int(v[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def _rgb_to_hex(rgb):
+    return "#%02X%02X%02X" % tuple(max(0, min(255, round(c))) for c in rgb)
+
+
+def _mix_hex(fg_hex, bg_hex, pct):
+    fg, bg = _hex_to_rgb(fg_hex), _hex_to_rgb(bg_hex)
+    p = pct / 100.0
+    return _rgb_to_hex(tuple(p * a + (1 - p) * b for a, b in zip(fg, bg)))
+
+
+def _resolve_css_color(css, var_name):
+    if var_name.startswith("--sanpra-c-"):
+        return "#" + var_name[len("--sanpra-c-"):]
+    m = re.search(
+        re.escape(var_name) + r"\s*:\s*var\((--sanpra-c-[0-9a-fA-F]+)\)", css
+    )
+    assert m, f"khong resolve duoc {var_name}"
+    return "#" + m.group(1)[len("--sanpra-c-"):]
+
+
+def _ink_map(css, main_css):
+    inks = {}
+    for name, base_var, pct, target in INK_DECL_RE.findall(css):
+        inks[name] = (
+            _resolve_css_color(main_css, base_var),
+            int(pct),
+            "#000000" if target == "black" else "#FFFFFF",
+        )
+    return inks
+
+
+def _pill_bg(css, cls, ink_key):
+    for m in re.finditer(r"\.indicator-pill\." + cls + r"[^{]*\{([^}]*)\}", css):
+        blk = m.group(1)
+        b = PILL_BG_RE.search(blk)
+        if b and f"var(--st-{ink_key}-ink)" in blk:
+            return b.group(1), int(b.group(2)), blk
+    raise AssertionError(f"pill .{cls} khong dung color-mix tint + ink token")
+
+
+def _pill_contrast_table():
+    engine = load_engine()
+    main_css = (CSS_DIR / "sanpra_uiv16.css").read_text(encoding="utf-8")
+    polish_css = (CSS_DIR / "polish.css").read_text(encoding="utf-8")
+    dark_css = (CSS_DIR / "dark_mode.css").read_text(encoding="utf-8")
+    light_inks = _ink_map(polish_css, main_css)
+    dark_inks = _ink_map(dark_css, main_css)
+    pills = [
+        ("success", "green", polish_css, "success"),
+        ("error", "red", polish_css, "error"),
+        ("warning", "yellow", polish_css, "warning"),
+        ("info", "blue", polish_css, "info"),
+        ("purple", "purple", main_css, "purple"),
+        ("gray", "gray", main_css, "gray"),
+    ]
+    cards = {"light": "#FFFFFF", "dark": "#1A1D27"}
+    rows = []
+    for name, cls, css, ink_key in pills:
+        tint_var, alpha, blk = _pill_bg(css, cls, ink_key)
+        tint_hex = _resolve_css_color(main_css, tint_var)
+        for mode, inks in (("light", light_inks), ("dark", dark_inks)):
+            base_hex, ink_pct, target_hex = inks[f"--st-{ink_key}-ink"]
+            bg_hex = _mix_hex(tint_hex, cards[mode], alpha)
+            ink_hex = _mix_hex(base_hex, target_hex, ink_pct)
+            ratio = engine.contrast_ratio(ink_hex, bg_hex)
+            rows.append((mode, name, ink_hex, bg_hex, ratio))
+    return rows
+
+
+def test_pill_contrast_6_mau_light_dark():
+    rows = _pill_contrast_table()
+    for mode, name, ink_hex, bg_hex, ratio in rows:
+        print(f"{mode:5} {name:7} ink={ink_hex} bg={bg_hex} {ratio:.2f}:1")
+    bad = [
+        f"{mode} {name}: {ratio:.2f}:1 (< {MIN_CONTRAST})"
+        for mode, name, ink_hex, bg_hex, ratio in rows
+        if ratio < MIN_CONTRAST
+    ]
+    assert not bad, "pill contrast duoi AA: " + "; ".join(bad)
