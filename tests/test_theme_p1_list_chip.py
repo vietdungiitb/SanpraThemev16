@@ -7,7 +7,7 @@ Presence guards (fail-before):
   + selector con .list-row de nen chon khong bi nen hang che khi hover.
 - Focus ban phim container: chi box-shadow inset --st-focus, khong outline/focus-within.
 - .st-filter-chip + .active token-only (khong hex literal, khong var(--edu-)).
-- hooks bump polish.css?v=8.
+- hooks bump polish.css?v=10.
 """
 
 import re
@@ -87,8 +87,8 @@ class ThemeP1ListChipTest(unittest.TestCase):
         self.assertIsNone(re.search(r"#[0-9a-fA-F]{3,8}\b", self.p1_nc))
 
     def test_hooks_polish_v8(self):
-        self.assertIn("polish.css?v=9", self.hooks)
-        self.assertLess(self.hooks.index("polish.css?v=9"), self.hooks.index("dark_mode.css"))
+        self.assertIn("polish.css?v=10", self.hooks)
+        self.assertLess(self.hooks.index("polish.css?v=10"), self.hooks.index("dark_mode.css"))
 
 
 if __name__ == "__main__":

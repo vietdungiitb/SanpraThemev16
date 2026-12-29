@@ -56,11 +56,11 @@ class PolishStatusListTest(unittest.TestCase):
 
     def test_hooks_polish_v6(self):
         hooks = self._hooks()
-        self.assertIn("polish.css?v=9", hooks)
+        self.assertIn("polish.css?v=10", hooks)
 
     def test_hooks_polish_before_dark_mode(self):
         hooks = self._hooks()
-        self.assertLess(hooks.index("polish.css?v=9"), hooks.index("dark_mode.css"))
+        self.assertLess(hooks.index("polish.css?v=10"), hooks.index("dark_mode.css"))
 
     def test_theme_engine_pill_uses_ink_and_16(self):
         engine = _load_engine()
