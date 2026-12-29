@@ -35,6 +35,24 @@ TRANSFERRED_MARKERS = [
     "LISTVIEW-POLISH-20261124",
 ]
 
+TRANSFERRED_DECLARATIONS = [
+    "font-size: 13.5px !important;",
+    "color: var(--edu-link-dense) !important;",
+    "right: -1px !important;",
+    "width: 28px !important;",
+    "max-width: 1280px !important;",
+    "padding-top: 4px !important;",
+    "z-index: var(--zi-modal, 2000) !important;",
+    "cursor: col-resize;",
+    "font-variant-numeric: tabular-nums;",
+    "color: var(--edu-gray-900) !important;",
+    "color: var(--edu-gray-700) !important;",
+    "padding: 20px 24px !important;",
+    "grid-template-columns: repeat(4, minmax(0, 1fr)) !important;",
+    "padding: 3px 12px !important;",
+    "letter-spacing: .04em;",
+]
+
 
 class MigrateEdusuccessCssTest(unittest.TestCase):
     def _polish(self):
@@ -50,6 +68,11 @@ class MigrateEdusuccessCssTest(unittest.TestCase):
         css = self._polish()
         missing = [m for m in TRANSFERRED_MARKERS if m not in css]
         self.assertEqual(missing, [], "thieu marker: %r" % missing)
+
+    def test_transferred_declarations_present(self):
+        css = self._polish()
+        missing = [d for d in TRANSFERRED_DECLARATIONS if d not in css]
+        self.assertEqual(missing, [], "thieu declaration: %r" % missing)
 
     def test_hooks_polish_v6(self):
         self.assertIn("polish.css?v=6", self._hooks())

@@ -462,36 +462,8 @@ kbd {
      thu tu nap CSS doi chieu.
    ========================================================================== */
 
-/* 1. Muc cha (Section Break): Title Case + MAU NAVY + CHU DAM de phan biet.
-   Quyet dinh UI 11/2026 (user): muc cha chu DAM, muc con chu thuong.
-   Phu 2 ho DOM (dong bo TAT CA module): DOM moi (.body-sidebar, v16.52,
-   sidebar_item.html) VA DOM cu (.desk-sidebar, van render o mot so phan he):
-   quy tac ALL CAPS cu cua theme (sanpra_uiv16.css ~551):
-   `.desk-sidebar .sidebar-group-title, .sidebar-section-head,
-    .standard-sidebar-section > .standard-sidebar-label { ... uppercase }`.
-   Tien to `html body` de specificity luon thang theme bat ke thu tu nap. */
-html body .body-sidebar-container .body-sidebar .sidebar-item-container.section-item .standard-sidebar-item .item-anchor.section-break .sidebar-item-label,
-html body .body-sidebar-container .body-sidebar .sidebar-item-container.section-item .standard-sidebar-item .item-anchor:not([href]) .sidebar-item-label,
-html body .body-sidebar .sidebar-item-container.section-item .standard-sidebar-item .item-anchor.section-break .sidebar-item-label,
-html body .body-sidebar .sidebar-item-container.section-item .standard-sidebar-item .item-anchor:not([href]) .sidebar-item-label,
-html body .body-sidebar .section-break .sidebar-item-label,
-html body .desk-sidebar .sidebar-group-title,
-html body .desk-sidebar .sidebar-section-head,
-html body .desk-sidebar .standard-sidebar-section > .standard-sidebar-label {
-  text-transform: none !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  color: var(--edu-navy) !important;
-  letter-spacing: 0.02em !important;
-}
-/* Dark-mode: navy goc khong doc duoc tren nen toi (pattern cua theme). */
-html[data-theme="dark"] .body-sidebar .sidebar-item-container.section-item .sidebar-item-label,
-html[data-theme="dark"] .body-sidebar .section-break .sidebar-item-label,
-html[data-theme="dark"] .desk-sidebar .sidebar-group-title,
-html[data-theme="dark"] .desk-sidebar .sidebar-section-head,
-html[data-theme="dark"] .desk-sidebar .standard-sidebar-section > .standard-sidebar-label {
-  color: var(--edu-navy-light) !important;
-}
+/* 1. (REMOVED by B8-B 2026-12-29) Muc cha section-break label styling giu nguyen
+   theme Sanpra (muted uppercase) de khong doi computed style staging. */
 
 /* 2. Nghiep vu DocType cot loi: chu 13.5px, mau dam, Title Case dong nhat.
    Phu ca DOM moi (.body-sidebar) VA DOM cu (.desk-sidebar .sidebar-item). */
@@ -510,11 +482,7 @@ html body .desk-sidebar .standard-sidebar-item .item-anchor .sidebar-item-label 
    Reset trung hoa quy tac `.indent` cua theme (chi ap dung o rail-layout):
    theme (0,4,1)+!important, reset (0,6,1)+!important nen thang. JSON nguon
    cung da de `indent: 0` cho moi muc (test_sidebar_khong_dung_indent khoa). */
-body.st-sidebar-layout-rail .body-sidebar-container .body-sidebar .standard-sidebar-item.indent .item-anchor,
-.body-sidebar-container .body-sidebar .standard-sidebar-item.indent .item-anchor,
-.body-sidebar .standard-sidebar-item.indent .item-anchor {
-  padding-left: 0 !important;
-}
+/* indent padding-left giu nguyen theme (24px/4px) — bo rule migrated. */
 .body-sidebar-container .body-sidebar .standard-sidebar-item.indent .item-anchor .sidebar-item-label,
 .body-sidebar .standard-sidebar-item.indent .item-anchor .sidebar-item-label {
   font-size: 13.5px !important;
@@ -534,13 +502,6 @@ body.st-sidebar-layout-rail .body-sidebar-container .body-sidebar .standard-side
   display: none !important;
 }
 
-/* 6. White-label: an footer promo cua vendor Sanpra o tang app (toggle TAT).
-   Co so staging-only: app vendor MIT chi yeu cau giu copyright notice trong
-   source, khong bat giu footer UI; khuyen nghi toggle thay vi xoa cung
-   (AUDIT_SANPRA_THEME_PHAN-BIEN_20261029). Production can PM-SB rieng. */
-#st-powered-by {
-  display: none !important;
-}
 
 /* 7. P0-3 (UIUX-4LINKS-20261103): link trong bang danh sach/bao cao dung mau
    dam hon accent (#D59A28 contrast 2.29:1 tren #F5F6F8 -> fail WCAG AA).
@@ -839,7 +800,7 @@ html body .layout-main-list .page-form .sort-selector {
 html body .layout-main-list .page-form .sort-selector {
   overflow: visible !important;
   position: relative !important;
-  z-index: 10 !important;
+  z-index: var(--zi-raised) !important;
 }
 html body .layout-main-list .page-form .sort-selector .dropdown-menu,
 html body .layout-main-list .page-form .filter-section .dropdown-menu {
@@ -849,7 +810,7 @@ html body .layout-main-list .page-form .filter-section .dropdown-menu {
   left: auto !important;
   max-height: 240px !important;
   overflow-y: auto !important;
-  z-index: 1000 !important;
+  z-index: var(--zi-overlay) !important;
   transform: none !important;
   inset: auto 0 auto auto !important;
 }
@@ -997,7 +958,7 @@ html body[data-route^="Form"] .edu-form-sidebar-resize-handle {
   width: 10px;
   height: 100%;
   cursor: col-resize;
-  z-index: 5;
+  z-index: var(--zi-raised);
   background: transparent;
   touch-action: none;
 }
@@ -1051,7 +1012,7 @@ html body[data-route^="Form"] .layout-main:has(.layout-side-section[style*="disp
    origin/dev đã retire `.query-report` và tháo max-height/160px (§23 tại :361-380)
    nhưng vẫn giữ `.page-form` display:flex ⇒ các filter dàn 1 cột dài. Chuyển sang
    grid với selector ID có thật; DỒNG THỜI nâng stacking context (core report.scss:7-9
-   để z-index:5) và listbox (theme 0c2158 tie 10 với .dt-header) lên 30.
+   để z-index 5) và listbox (theme 0c2158 tie 10 với .dt-header) lên 30.
    Không đổi màu/chữ/chức năng; không đụng core/theme (S3). */
 html body #page-query-report .page-form {
   display: grid !important;
@@ -1059,7 +1020,7 @@ html body #page-query-report .page-form {
   column-gap: 12px !important;
   row-gap: 6px !important;
   align-items: end !important;
-  z-index: 30 !important; /* > theme --zi-raised 10; < --zi-overlay 1000 */
+  z-index: var(--zi-listbox) !important; /* > theme --zi-raised 10; < --zi-overlay 1000 */
 }
 html body #page-query-report .page-form .form-group,
 html body #page-query-report .page-form .frappe-control {
@@ -1078,11 +1039,11 @@ html body #page-query-report .page-form .filter-section {
   margin-left: 0 !important;
 }
 html body #page-query-report .awesomplete > [role="listbox"] {
-  z-index: 30 !important;
+  z-index: var(--zi-listbox) !important;
 }
 /* Fallback nếu theme append listbox ra body (cần xác nhận bằng probe T0). */
 html body[data-page-route="query-report"] .awesomplete > [role="listbox"] {
-  z-index: 30 !important;
+  z-index: var(--zi-listbox) !important;
 }
 @media (max-width: 1366px) {
   html body #page-query-report .page-form {
