@@ -123,10 +123,10 @@ html[data-theme="dark"] {
   --desk-sidebar-bg:         var(--st-sidebar-bg);
 
   /* Status pill ink: lighten on dark (white mix) for contrast. */
-  --st-success-ink: color-mix(in srgb, var(--st-success) 78%, white);
-  --st-error-ink: color-mix(in srgb, var(--st-error) 78%, white);
-  --st-warning-ink: color-mix(in srgb, var(--st-warning) 78%, white);
-  --st-info-ink: color-mix(in srgb, var(--st-info) 78%, white);
+  --st-success-ink: color-mix(in srgb, var(--st-success) 72%, white);
+  --st-error-ink: color-mix(in srgb, var(--st-error) 72%, white);
+  --st-warning-ink: color-mix(in srgb, var(--st-warning) 72%, white);
+  --st-info-ink: color-mix(in srgb, var(--st-info) 72%, white);
 }
 
 /* The page-head ☰ (Frappe 16.50 sidebar toggle) is the only way to open

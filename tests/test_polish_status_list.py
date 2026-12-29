@@ -70,8 +70,8 @@ class PolishStatusListTest(unittest.TestCase):
 
     def test_dark_mode_defines_ink_with_white(self):
         dark = self._dark()
-        self.assertIn("--st-success-ink: color-mix(in srgb, var(--st-success) 78%, white)", dark)
-        self.assertIn("--st-error-ink: color-mix(in srgb, var(--st-error) 78%, white)", dark)
+        self.assertIn("--st-success-ink: color-mix(in srgb, var(--st-success) 72%, white)", dark)
+        self.assertIn("--st-error-ink: color-mix(in srgb, var(--st-error) 72%, white)", dark)
 
 
 if __name__ == "__main__":
