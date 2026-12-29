@@ -24,15 +24,17 @@ Thêm section mới cuối `polish.css` "PHASE 3 — WORKSPACE KPI RHYTHM" với
 2. Số: `#editorjs.desk-page .widget.number-widget-box .widget-content .number` — `font-size: 1.75rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums;` (tabular đã có ở `polish.css:1091-1093`, bổ sung cỡ/đậm để nhịp label→số rõ như KPI card trang Lịch trống). Không đặt `color` (giữ màu inline theo từng card của core; chỉ khi không có inline thì kế thừa mặc định — không phát minh màu số mới).
 3. Meta/stats: `.widget.number-widget-box .green-stat { color: var(--st-success-ink); }`, tương tự red→`var(--st-error-ink)`, grey→`var(--st-text-muted)` (token ink đã có từ Phase 0, dark đã có biến thể ở `dark_mode.css`). Không đổi caret/icon.
 4. Trang Number Card độc lập: chỉ bổ sung nhịp cho `.number-card .number-card-body` — `font-variant-numeric: tabular-nums` cho `.count/.number` nếu chưa có ở main (đã có 2rem/700/accent ở `sanpra_uiv16.css:1185-1191`, không đổi các giá trị đó); phần tử mô tả/phụ (nếu core render `small`/caption trong body) đặt `color: var(--st-text-muted)` bằng selector đã đo, không đoán class.
-5. Hover: `.widget.number-widget-box:hover { transform: none; }` (ghi đè translateY kế thừa, kèm comment lý do F10) — giữ shadow/border hover hiện có.
-6. Mọi rule mới scoped trong `#editorjs.desk-page` hoặc `.widget.number-widget-box` để không rò ra bề mặt khác; chỉ dùng token `--st-*` (không `--edu-*` mới, không hex literal mới).
+5. Hover: `#editorjs.desk-page .widget.number-widget-box:hover { transform: none; }` (B3-A/B: selector **phải** scope `#editorjs.desk-page` tường minh như §2.1 để không rò ra bề mặt khác; specificity (1,2,1) thắng rule lift hiện có ở `polish.css:122-127`) — giữ shadow/border hover hiện có, chỉ tắt translateY gây nhảy hình (audit F10).
+6. Guard tràn số (B3-B): trên `.number` thêm `min-width: 0; overflow-wrap: anywhere;` để số dài ở cột hẹp không tràn/đẩy layout (không đụng height/align của khối workspace).
+7. Island mode: coder grep `draw_number`/`base_widget.js` xác minh island có mang class `number-widget-box` hay không, ghi bằng chứng (file:line) vào báo cáo; nếu island cũng mang class này thì rule typography áp cả island là chấp nhận được (chỉ cỡ chữ/màu), nếu không thì ghi rủi ro còn lại. Không viết rule riêng cho island trong phase này.
+8. Mọi rule mới scoped trong `#editorjs.desk-page` hoặc `.widget.number-widget-box` để không rò ra bề mặt khác; chỉ dùng token `--st-*` (không `--edu-*` mới, không hex literal mới).
 
 ## 3. Test (TDD fail-before)
 
 Mới `tests/test_theme_p3_workspace_kpi.py`:
 - Presence guards đúng chuỗi rule của §2 (selector + thuộc tính token), gồm cả việc **không** có `height`/`align-items`/`transform: translateY` trong section Phase 3 (ngoại trừ `transform: none` ở mục 5) và không có `var(--edu-` trong section.
 - Xoá rule chết hồi quy: assert `dark_mode.css`/`sanpra_uiv16.css` không đổi ngoài bump (qua diff khi review, không cần test).
-- Cập nhật pin `polish.css?v=` trong mọi test đang ghim (grep toàn `tests/`).
+- Cập nhật pin `polish.css?v=` trong mọi test đang ghim — đã xác minh gồm `tests/test_migrate_edusuccess_css.py` (kể cả docstring đầu file đang nhắc v=8), `tests/test_polish_status_list.py`, `tests/test_theme_p1_list_chip.py` và `tests/test_theme_p0_focus_pill.py`; coder grep lại `?v=` trong `tests/` trước khi sửa để chốt không sót (B3-B).
 
 ## 4. Bump version
 
@@ -47,6 +49,7 @@ Chỉ `polish.css` đổi → bump `?v=9` → `?v=10` trong `hooks.py` + cập n
 
 - Test mới đỏ trước → xanh sau; mutation xoá 1 rule nhịp (vd font-size số) làm test đỏ.
 - Full pytest: không tăng fail so baseline tại `3dde508c` (đúng 11 fail cũ); node 24/24; `test_hex_tokens` xanh (không token mới, không hex mới).
+- Báo cáo coder phải kèm: selector head đã đo bằng chứng (file:line), kết luận island có mang `number-widget-box` hay không, và số contrast nếu có cặp nào phải sửa màu ở §2.2.
 - Bump pin ERP + UAT staging: hooks chứa `polish.css?v=10`, container/HTTP asset đúng; pixel/computed-style light+dark ghi `CHƯA CHẠY` nếu không có phiên đăng nhập (đặc biệt cần eyeball: card không vỡ stretch, không nhảy hover).
 
 ## 7. Rollback
