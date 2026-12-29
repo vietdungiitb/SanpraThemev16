@@ -74,6 +74,19 @@ class MigrateEdusuccessCssTest(unittest.TestCase):
         missing = [d for d in TRANSFERRED_DECLARATIONS if d not in css]
         self.assertEqual(missing, [], "thieu declaration: %r" % missing)
 
+    def test_section_body_locked(self):
+        css = self._polish()
+        snippets = [
+            ".body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-icon {\n  display: inline-flex !important;",
+            ".body-sidebar .standard-sidebar-item .sidebar-item-icon:empty {\n  display: none !important;",
+            "P0-4 (UIUX-4LINKS-20261103)",
+            "html body .body-sidebar-container .sidebar-collapse-arrow {\n  left: auto !important;",
+            "html body #page-query-report .page-form .frappe-control[data-original-title]::before {",
+            "html body #page-query-report .page-form {\n  display: grid !important;",
+        ]
+        missing = [s for s in snippets if s not in css]
+        self.assertEqual(missing, [], "thieu body section: %r" % missing)
+
     def test_hooks_polish_v6(self):
         self.assertIn("polish.css?v=6", self._hooks())
 
