@@ -26,6 +26,8 @@
   --st-error-ink: color-mix(in srgb, var(--st-error) 65%, black);
   --st-warning-ink: color-mix(in srgb, var(--st-warning) 65%, black);
   --st-info-ink: color-mix(in srgb, var(--st-info) 65%, black);
+  --st-purple-ink: color-mix(in srgb, var(--sanpra-c-7c3aed) 65%, black);
+  --st-gray-ink: color-mix(in srgb, var(--sanpra-c-4b5563) 65%, black);
 
   /* Surfaces */
   --st-card-border: rgba(0, 0, 0, 0.07);
@@ -155,15 +157,15 @@ a {
   outline: none;
   box-shadow:
     0 0 0 2px var(--card-bg, var(--sanpra-c-fff)),
-    0 0 0 4px var(--st-brand-35);
+    0 0 0 calc(2px + var(--st-focus-width, 3px)) color-mix(in srgb, var(--st-focus, var(--st-brand)) 35%, transparent);
 }
 
 input.form-control:focus,
 select.form-control:focus,
 textarea.form-control:focus,
 .input-with-feedback:focus {
-  border-color: var(--st-brand);
-  box-shadow: 0 0 0 3px var(--st-brand-15);
+  border-color: var(--st-focus, var(--st-brand)) !important;
+  box-shadow: var(--st-shadow-glow) !important;
 }
 
 ::selection {
@@ -845,9 +847,9 @@ html body .layout-main-list .page-form .frappe-control .input-group .form-contro
   border-bottom-right-radius: 0 !important;
 }
 html body .layout-main-list .page-form .frappe-control .form-control:focus {
-  background: var(--edu-white) !important;
-  border-color: var(--st-accent, var(--edu-link-dense)) !important;
-  box-shadow: 0 0 0 3px rgba(138, 100, 27, 0.15) !important;
+  background: var(--st-card-bg, var(--edu-white)) !important;
+  border-color: var(--st-focus, var(--st-accent)) !important;
+  box-shadow: var(--st-shadow-glow) !important;
 }
 /* 15. UI-LIST-REPORT-ALIGN-1105: header bảng Script Report căn giữa.
     Đo từ user 11/2026: header `SỐ LEAD`, `TỈ LỆ TRONG TỔNG (%)` căn phải, xô

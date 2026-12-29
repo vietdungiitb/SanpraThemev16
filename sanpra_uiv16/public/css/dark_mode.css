@@ -127,6 +127,8 @@ html[data-theme="dark"] {
   --st-error-ink: color-mix(in srgb, var(--st-error) 72%, white);
   --st-warning-ink: color-mix(in srgb, var(--st-warning) 72%, white);
   --st-info-ink: color-mix(in srgb, var(--st-info) 72%, white);
+  --st-purple-ink: color-mix(in srgb, var(--sanpra-c-7c3aed) 60%, white);
+  --st-gray-ink: color-mix(in srgb, var(--sanpra-c-4b5563) 60%, white);
 }
 
 /* The page-head ☰ (Frappe 16.50 sidebar toggle) is the only way to open
@@ -698,8 +700,8 @@ html[data-theme="dark"] .alert-warning {
 /* Indicator pills in dark mode */
 html[data-theme="dark"] .indicator-pill.gray,
 html[data-theme="dark"] .indicator-pill.grey {
-  background: rgba(255,255,255,0.08) !important;
-  color: var(--st-text-muted) !important;
+  background: color-mix(in srgb, var(--sanpra-c-6b7280) 14%, transparent) !important;
+  color: var(--st-gray-ink) !important;
 }
 
 /* Link field results popup */
