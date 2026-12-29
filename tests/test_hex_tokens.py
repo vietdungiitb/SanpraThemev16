@@ -62,7 +62,7 @@ class HexTokensTest(unittest.TestCase):
 class TokenValueTest(unittest.TestCase):
     def test_moi_token_mau_co_gia_tri_hex_literal(self):
         decls = TOKEN_RE.findall(_token_block())
-        self.assertEqual(len(decls), 242, "so token doi: %d" % len(decls))
+        self.assertEqual(len(decls), 253, "so token doi: %d" % len(decls))
         bad = [
             (name, value)
             for name, suffix, value in decls
