@@ -1198,3 +1198,36 @@ html body .modal .modal-header .btn-modal-close {
 /* UNUSED-BY-DESIGN: chua gan vao be mat Desk nao o Phase 2; presence-only
    (giong .st-filter-chip o Phase 1). Token-only, khong mau cung. */
 .st-section-title { border-left: 4px solid var(--st-accent); padding-left: 10px; font-weight: 700; color: var(--st-text); letter-spacing: 0.04em; }
+
+/* ── 17. PHASE 3 — WORKSPACE KPI RHYTHM (PM-SB-174, 2026-12-29) ── */
+/* Chi typography/mau token --st-*, khong layout: bao toan stretch cua core
+   cho ce-block (xem EDUSUCCESS-WORKSPACE-REFINE o tren). Selector head do tu
+   base_widget.js container staging: .widget-head > .widget-label >
+   .widget-title (set_title ghi text vao .widget-title). Nhan khong uppercase
+   (tieng Viet giu nguyen dang hien thi); so khong dat mau (giu inline core). */
+#editorjs.desk-page .widget.number-widget-box .widget-head .widget-title {
+  color: var(--st-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+#editorjs.desk-page .widget.number-widget-box .widget-content .number {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.widget.number-widget-box .green-stat { color: var(--st-success-ink); }
+.widget.number-widget-box .red-stat { color: var(--st-error-ink); }
+.widget.number-widget-box .grey-stat { color: var(--st-text-muted); }
+/* Trang Number Card doc lap: chi tabular (2rem/700/accent giu nguyen o
+   sanpra_uiv16.css, khong doi tai day). */
+.number-card .number-card-body .count,
+.number-card .number-card-body .number {
+  font-variant-numeric: tabular-nums;
+}
+/* Hover: tat translateY gay nhay hinh khi quet chuot (audit F10); shadow/
+   border hover o muc 3 giu nguyen. Scope #editorjs.desk-page tuong minh. */
+#editorjs.desk-page .widget.number-widget-box:hover { transform: none; }
