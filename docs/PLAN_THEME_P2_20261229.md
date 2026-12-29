@@ -28,7 +28,7 @@ Thêm vào `tests/test_theme_contrast.py` (dùng `engine.contrast_ratio` + helpe
 - Light: `--st-text-muted` #6b7280 trên `#FFFFFF` ≥ 4.5.
 - Dark: `--st-text` #e2e8f0 trên **cả hai đầu gradient hiệu dụng** (`#1a1d27` và `#252836`) ≥ 4.5.
 - Dark container: màu hiệu dụng của `rgba(255,255,255,0.65)` trên từng đầu gradient (blend alpha) so với chính đầu gradient đó ≥ 4.5.
-- Page title light #1a1a2e/trắng và dark #e2e8f0 trên hai đầu gradient ≥ 4.5 (khóa hồi quy).
+- Page title light #1a1a2e/trắng và dark **#fff (hiệu dụng)** trên hai đầu gradient ≥ 4.5 (khóa hồi quy).
 Test đọc giá trị token từ đúng khai báo hiện tại trong CSS (không hardcode lại số lệch khai báo) — nếu token đổi thì test tự cập nhật theo; mutation: đổi muted về màu nhạt hơn ngưỡng phải đỏ. **Resolver theo scope (B3-B):** helper hiện có `_resolve_css_color()` lấy match đầu tiên nên sai với token khai báo cả light lẫn dark (`--st-text` có ở :342 light và :417 dark). Test mới phải resolve tách bạch: parse block `:root` (light) và block `[data-theme="dark"]` riêng, token dark lấy từ block dark ghi đè, rồi mới giải chuỗi `var(--sanpra-c-*)` sang hex. Cặp dark title dùng màu hiệu dụng `#fff` (mục 1), không dùng `--st-text`.
 
 ### 2.2 — Chỉ sửa khi test đỏ
