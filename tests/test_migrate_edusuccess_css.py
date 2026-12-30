@@ -1,7 +1,7 @@
 """Slice migrate CSS tu ERP edusuccess_desk.css -> Sanpra polish.css (2026-12-29).
 
 Presence guards: polish.css chua cac marker section da chuyen (ten section nguon),
-hooks chua polish.css?v=10. Phan TKB calendar/app-specific giu lai ERP.
+hooks chua polish.css?v=11. Phan TKB calendar/app-specific giu lai ERP.
 """
 
 from pathlib import Path
@@ -88,11 +88,11 @@ class MigrateEdusuccessCssTest(unittest.TestCase):
         self.assertEqual(missing, [], "thieu body section: %r" % missing)
 
     def test_hooks_polish_v6(self):
-        self.assertIn("polish.css?v=10", self._hooks())
+        self.assertIn("polish.css?v=11", self._hooks())
 
     def test_hooks_polish_before_dark_mode(self):
         hooks = self._hooks()
-        self.assertLess(hooks.index("polish.css?v=10"), hooks.index("dark_mode.css"))
+        self.assertLess(hooks.index("polish.css?v=11"), hooks.index("dark_mode.css"))
 
 
 if __name__ == "__main__":

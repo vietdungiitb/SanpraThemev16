@@ -383,7 +383,7 @@ def get_login_config():
     brand = branding_sources(config)
     doc = get_settings_doc()
     if not doc:
-        return frappe._dict(enabled=False, layout="centered", **brand, preferred_mode=config.get("preferred_mode"))
+        return frappe._dict(enabled=False, layout="centered", **brand, preferred_mode=config.get("preferred_mode"), card_heading=text_of(DEFAULT_COPY["card_heading"], ""), card_subtitle=text_of(DEFAULT_COPY["card_subtitle"], ""), button_label=text_of(DEFAULT_COPY["button_label"], ""), hide_powered=True)
 
     auto = cint(doc.auto_fetch_branding)
 

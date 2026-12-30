@@ -417,11 +417,11 @@ body:has(.for-forgot) .page-header-wrapper {
   text-decoration: underline !important;
 }
 
-/* ── "POWERED BY SOLVRONIX" ──────────────────────────────────────────────── */
+/* ── White-label mac dinh (M4/PM-SB-175): khong hien badge vendor ────────── */
 .for-login .page-card-actions::after,
 .for-forgot .page-card-actions::after {
-  content: "Powered by Sanpra";
-  display: block;
+  content: none;
+  display: none;
   text-align: center;
   font-size: 11px;
   color: var(--st-text-muted, var(--sanpra-c-9ca3af));
