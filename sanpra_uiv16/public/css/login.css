@@ -500,4 +500,7 @@ body:has(.for-forgot) .page-header-wrapper {
    (axe serious tren staging 30/12); token sanpra-c-4b5563 dat ~7.5:1 tren nen
    trang. Dark mode giu nguyen mau core (rule nay khong ap dung). */
 html:not([data-theme="dark"]) .for-login label,
-html:not([data-theme="dark"]) .for-forgot label { color: var(--sanpra-c-4b5563) !important; }
+html:not([data-theme="dark"]) .for-forgot label,
+html:not([data-theme="dark"]) .for-signup label,
+html:not([data-theme="dark"]) .for-email-login label,
+html:not([data-theme="dark"]) .for-login-with-email-link label { color: var(--sanpra-c-4b5563) !important; }

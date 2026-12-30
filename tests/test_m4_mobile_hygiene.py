@@ -59,6 +59,7 @@ class MobileHygieneTest(unittest.TestCase):
         # M4b: ghi de mau nhan core #7c7c7c (4.17:1, axe serious) bang #4b5563.
         css = LOGIN_CSS.read_text(encoding="utf-8")
         self.assertIn('html:not([data-theme="dark"]) .for-login label', css)
+        self.assertIn('html:not([data-theme="dark"]) .for-signup label', css)
         self.assertIn("var(--sanpra-c-4b5563)", css)
         self.assertNotIn("color: #4b5563", css)
 
