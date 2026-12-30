@@ -135,7 +135,7 @@ DEFAULT_CONFIG = {
     "app_title": "",
     "tagline": "",
     "footer_text": "",
-    "hide_powered": False,
+    "hide_powered": True,
     # Optional Desk features (stored in the same published Studio payload)
     "enable_command_palette": True,
     "enable_smart_home": True,

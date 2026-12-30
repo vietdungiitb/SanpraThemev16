@@ -1231,3 +1231,22 @@ html body .modal .modal-header .btn-modal-close {
 /* Hover: tat translateY gay nhay hinh khi quet chuot (audit F10); shadow/
    border hover o muc 3 giu nguyen. Scope #editorjs.desk-page tuong minh. */
 #editorjs.desk-page .widget.number-widget-box:hover { transform: none; }
+
+/* 29. M4-MOBILE-HYGIENE-20261229 (PM-SB-175): Desk tren dien thoai khong tran
+   ngang — filter bar wrap, form/list khong bi ep cot, control chinh >=44px.
+   Khong doi thu tu z-index modal/backdrop/listbox (Lesson 96). */
+@media (max-width: 767.98px) {
+  html body .layout-main-list .page-form { flex-wrap: wrap !important; }
+  html body .layout-main-list .page-form .frappe-control { min-width: 0 !important; }
+  html body .layout-main .page-head .btn,
+  html body .layout-main-list .page-form .btn { min-height: 44px !important; }
+  html body .form-column.col-sm-12,
+  html body .form-section .row { min-width: 0 !important; }
+}
+
+@media (max-width: 479.98px) {
+  html body .layout-main-list .page-form .frappe-control {
+    flex: 1 1 100% !important;
+    max-width: 100% !important;
+  }
+}
