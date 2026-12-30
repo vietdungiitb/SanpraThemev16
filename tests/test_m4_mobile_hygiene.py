@@ -45,8 +45,23 @@ class MobileHygieneTest(unittest.TestCase):
     def test_hooks_bump_cache_buster(self):
         # Khong ghim cung so ?v= (guard test_test_files_utf8): chi khoa dai so.
         hooks = HOOKS.read_text(encoding="utf-8")
-        self.assertRegex(hooks, r"login\.css\?v=1[5-9]")
+        self.assertRegex(hooks, r"login\.css\?v=1[6-9]")
         self.assertRegex(hooks, r"polish\.css\?v=1[1-9]")
+
+    def test_login_copy_mac_dinh_tieng_viet(self):
+        # M4b: heading/description mac dinh phai la tieng Viet (trang login
+        # khach chua dang nhap khong co duoc dich qua).
+        src = THEME_ENGINE.read_text(encoding="utf-8")
+        self.assertIn('"login_heading": "Chào mừng bạn trở lại"', src)
+        self.assertIn('"login_description": "Đăng nhập vào tài khoản Edusuccess của bạn để tiếp tục."', src)
+
+    def test_login_label_tuong_phan_aa(self):
+        # M4b: ghi de mau nhan core #7c7c7c (4.17:1, axe serious) bang #4b5563.
+        css = LOGIN_CSS.read_text(encoding="utf-8")
+        self.assertIn('html:not([data-theme="dark"]) .for-login label', css)
+        self.assertIn('html:not([data-theme="dark"]) .for-signup label', css)
+        self.assertIn("var(--sanpra-c-4b5563)", css)
+        self.assertNotIn("color: #4b5563", css)
 
 
 if __name__ == "__main__":

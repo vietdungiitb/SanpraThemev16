@@ -12,7 +12,7 @@ app_version = "2.6.1"
 required_apps = []
 
 # ── PUBLIC LOGIN ASSETS ────────────────────────────────────────────────────────
-web_include_css = ["/assets/sanpra_uiv16/css/fonts.css?v=1", "/assets/sanpra_uiv16/css/login.css?v=15"]
+web_include_css = ["/assets/sanpra_uiv16/css/fonts.css?v=1", "/assets/sanpra_uiv16/css/login.css?v=16"]
 web_include_js = ["/assets/sanpra_uiv16/js/login_theme.js?v=9"]
 
 # ── AUTHENTICATED DESK ASSETS ──────────────────────────────────────────────────
