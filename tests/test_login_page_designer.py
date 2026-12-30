@@ -170,7 +170,7 @@ class LoginConfigTest(unittest.TestCase):
         self.assertEqual(config.features[0]["title"], "Tuyển sinh & Học viên")
 
     def test_untouched_theme_login_text_does_not_hide_defaults(self):
-        theme = dict(THEME, login_heading="Welcome back", login_description="Sign in to continue to your workspace.")
+        theme = dict(THEME, login_heading="Chào mừng bạn trở lại", login_description="Đăng nhập vào tài khoản Edusuccess của bạn để tiếp tục.")
         with mock.patch.object(login_config, "theme_config", return_value=theme), \
              mock.patch.object(login_config, "branding_sources", return_value=dict(BRAND)), \
              mock.patch.object(login_config, "get_settings_doc", return_value=settings()), \
