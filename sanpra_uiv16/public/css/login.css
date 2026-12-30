@@ -495,3 +495,8 @@ body:has(.for-forgot) .page-header-wrapper {
     justify-content: center !important;
   }
 }
+
+/* M4b: nhan form tuong phan AA — mau core #7c7c7c chi dat 4.17:1 (axe serious
+   tren staging 30/12); #4b5563 dat ~7.5:1 tren nen trang. */
+.for-login label,
+.for-forgot label { color: #4b5563 !important; }
