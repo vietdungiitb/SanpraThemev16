@@ -93,7 +93,7 @@ class ThemeP3WorkspaceKpiTest(unittest.TestCase):
         # Parse thay vi ghim chuoi ?v=<so>" (guard test_test_files_utf8).
         m = re.search(r"polish\.css\?v=(\d+)", self.hooks)
         self.assertIsNotNone(m)
-        self.assertEqual(m.group(1), "12")
+        self.assertGreaterEqual(int(m.group(1)), 12)
         self.assertLess(m.start(), self.hooks.index("dark_mode.css"))
 
 

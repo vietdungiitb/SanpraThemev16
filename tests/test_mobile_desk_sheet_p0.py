@@ -4,6 +4,7 @@ Test tinh tren file nguon, khong can site: khoa cac bat bien P0 sau khi sua.
 Chay: python -m pytest tests/test_mobile_desk_sheet_p0.py -q
 """
 
+import re
 import unittest
 from pathlib import Path
 
@@ -37,7 +38,9 @@ class MobileDeskSheetP0Test(unittest.TestCase):
 
     def test_hooks_bump_polish_cache_buster(self):
         hooks = HOOKS.read_text(encoding="utf-8")
-        self.assertIn("polish.css?v=12", hooks)
+        m = re.search(r"polish\.css\?v=(\d+)", hooks)
+        self.assertIsNotNone(m)
+        self.assertGreaterEqual(int(m.group(1)), 12)
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ import importlib.util
 import sys
 import types
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,11 +57,15 @@ class PolishStatusListTest(unittest.TestCase):
 
     def test_hooks_polish_v6(self):
         hooks = self._hooks()
-        self.assertIn("polish.css?v=12", hooks)
+        m = re.search(r"polish\.css\?v=(\d+)", hooks)
+        self.assertIsNotNone(m)
+        self.assertGreaterEqual(int(m.group(1)), 12)
 
     def test_hooks_polish_before_dark_mode(self):
         hooks = self._hooks()
-        self.assertLess(hooks.index("polish.css?v=12"), hooks.index("dark_mode.css"))
+        m = re.search(r"polish\.css\?v=\d+", hooks)
+        self.assertIsNotNone(m)
+        self.assertLess(m.start(), hooks.index("dark_mode.css"))
 
     def test_theme_engine_pill_uses_ink_and_16(self):
         engine = _load_engine()

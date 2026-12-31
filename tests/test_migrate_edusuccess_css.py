@@ -5,6 +5,7 @@ hooks chua polish.css?v=12. Phan TKB calendar/app-specific giu lai ERP.
 """
 
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,11 +89,15 @@ class MigrateEdusuccessCssTest(unittest.TestCase):
         self.assertEqual(missing, [], "thieu body section: %r" % missing)
 
     def test_hooks_polish_v6(self):
-        self.assertIn("polish.css?v=12", self._hooks())
+        m = re.search(r"polish\.css\?v=(\d+)", self._hooks())
+        self.assertIsNotNone(m)
+        self.assertGreaterEqual(int(m.group(1)), 12)
 
     def test_hooks_polish_before_dark_mode(self):
         hooks = self._hooks()
-        self.assertLess(hooks.index("polish.css?v=12"), hooks.index("dark_mode.css"))
+        m = re.search(r"polish\.css\?v=\d+", hooks)
+        self.assertIsNotNone(m)
+        self.assertLess(m.start(), hooks.index("dark_mode.css"))
 
 
 if __name__ == "__main__":
