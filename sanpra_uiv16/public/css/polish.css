@@ -1250,3 +1250,35 @@ html body .modal .modal-header .btn-modal-close {
     max-width: 100% !important;
   }
 }
+
+/* 30. DESK-MOBILE-SHEET-20261231 (P0): sheet workspace phai doc duoc tren dien thoai.
+   Core mobile_nav.scss dat .desk-mobile-sheet-sidebar width:auto nhung bi rule collapsed
+   64px !important cua theme (sidebar.css:55 + theme_engine inline) de -> cot 64px gay
+   ellipsis nhan. Ancestry do that tren staging: khong co .body-sidebar-container nen rule
+   an chu collapsed (sidebar.css:81-89) khong ap — nhan bi ep trong 64px. Khong doi z-index. */
+@media (max-width: 767.98px) {
+  html body .desk-mobile-sheet .desk-mobile-sheet-sidebar {
+    width: min(300px, 88vw) !important;
+    max-width: 88vw !important;
+  }
+  html body .desk-mobile-sheet .sidebar-item-label {
+    width: auto !important;
+    max-width: none !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+  }
+  html body .desk-mobile-sheet .section-break,
+  html body .desk-mobile-sheet .sidebar-item-container.section-item {
+    display: block !important;
+  }
+  html body #st-top-toolbar button,
+  html body #st-top-toolbar .desktop-notifications .btn-reset,
+  html body #st-top-toolbar .desktop-notifications .nav-link {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+  html body .es-bottom-sheet:has(.desk-mobile-sheet-sidebar) {
+    top: max(76px, calc(var(--st-header-height, 36px) + 40px)) !important;
+    max-height: calc(100dvh - max(76px, calc(var(--st-header-height, 36px) + 40px))) !important;
+  }
+}

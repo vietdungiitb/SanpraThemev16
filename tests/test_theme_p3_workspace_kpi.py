@@ -11,7 +11,7 @@ Presence guards (fail-before, plan docs/PLAN_THEME_P3_20261229.md muc 2):
   2rem/700/accent o sanpra_uiv16.css).
 - Hover scoped #editorjs.desk-page transform:none (tat translateY gay nhay).
 - Section khong height/align-items/translateY/var(--edu-, khong hex moi.
-- hooks bump polish.css?v=11 (M4).
+- hooks bump polish.css?v=12 (P0 desk sheet).
 """
 
 import re
@@ -89,11 +89,11 @@ class ThemeP3WorkspaceKpiTest(unittest.TestCase):
         self.assertNotIn("var(--edu-", self.p3_nc)
         self.assertIsNone(re.search(r"#[0-9a-fA-F]{3,8}\b", self.p3_nc))
 
-    def test_hooks_polish_v11(self):
+    def test_hooks_polish_v12(self):
         # Parse thay vi ghim chuoi ?v=<so>" (guard test_test_files_utf8).
         m = re.search(r"polish\.css\?v=(\d+)", self.hooks)
         self.assertIsNotNone(m)
-        self.assertEqual(m.group(1), "11")
+        self.assertEqual(m.group(1), "12")
         self.assertLess(m.start(), self.hooks.index("dark_mode.css"))
 
 
