@@ -1282,3 +1282,43 @@ html body .modal .modal-header .btn-modal-close {
     max-height: calc(100dvh - max(76px, calc(var(--st-header-height, 36px) + 40px))) !important;
   }
 }
+
+/* 31. DESK-MOBILE-REFRACTOR-20270101 (P1): Desk mobile dung duoc tren moi trang —
+   toolbar tren cung cuon ngang thay vi cat nut cuoi ra khoi man hinh; nut trang va
+   o nhap dung chuan cham/doc; filter wrap khong tran; lich thang hien chu su kien.
+   Do that tren staging 01/01: nut user o right=462px tren viewport 360 (overflow visible,
+   scrollW 462 > clientW), .es-button cao 25px, input 11-14px, .standard-filter-section
+   flex nowrap, .fc-event nowrap ep trong cot ~32px. Chi scoped <=767.98px, khong dung z-index. */
+@media (max-width: 767.98px) {
+  html body #st-top-toolbar {
+    overflow-x: auto !important;
+    scrollbar-width: none;
+  }
+  html body #st-top-toolbar::-webkit-scrollbar { display: none; }
+  html body #st-top-toolbar > * { flex-shrink: 0; }
+  html body .es-button.primary-action,
+  html body .es-button.icon-btn,
+  html body .es-button.page-back-button {
+    min-height: 44px !important;
+  }
+  html body .es-button.icon-btn { min-width: 44px !important; }
+  html body input,
+  html body select,
+  html body textarea { font-size: 16px !important; }
+  html body .standard-filter-section { flex-wrap: wrap !important; }
+  html body .standard-filter-section .frappe-control {
+    flex: 1 1 140px !important;
+    min-width: 0 !important;
+  }
+  html body .page-head { flex-wrap: wrap !important; }
+  html body .es-breadcrumbs__item { min-width: 0 !important; }
+  html body .fc-event {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+    max-height: none !important;
+  }
+  html body .fc-toolbar,
+  html body .fc-header-toolbar { flex-wrap: wrap !important; }
+}
