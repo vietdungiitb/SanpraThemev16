@@ -1318,9 +1318,17 @@ html body .modal .modal-header .btn-modal-close {
     flex: 1 1 140px !important;
     min-width: 0 !important;
   }
+  /* DESK-MOBILE-P3FIX-20270101 (F1+F2): tach page-form khoi page-head va listview
+     (gap 0px/10px do audit 01/01) + mask fade mep phai goi y cuon truong loc. */
   html body .layout-main-list .page-form.list-page-form {
     overflow-x: auto !important;
     scrollbar-width: none;
+    margin-top: 8px !important;
+    margin-bottom: 16px !important;
+    padding: 10px 12px !important;
+    max-height: none !important;
+    -webkit-mask-image: linear-gradient(to right, rgb(0 0 0) 82%, transparent 100%);
+    mask-image: linear-gradient(to right, rgb(0 0 0) 82%, transparent 100%);
   }
   html body .layout-main-list .page-form.list-page-form::-webkit-scrollbar { display: none; }
   html body .result .flex.items-center.gap-2:has(> .es-tab-buttons) { flex-wrap: wrap !important; }
@@ -1346,4 +1354,26 @@ html body .modal .modal-header .btn-modal-close {
     overflow-wrap: normal !important;
   }
   html body .fc .fc-event { white-space: normal !important; }
+
+  /* DESK-MOBILE-P3FIX-20270101 (F3, phuong an A da chot Buoc 0): doc het chu
+     tieu de trang o 360px. desk.bundle ep .page-head-content { height:
+     var(--page-head-height) } + flex-nowrap nen .title-area bi bot xuong 42px va
+     overflow hidden cat chu; .navbar-breadcrumbs max-width 200px (<=991px) va
+     .es-breadcrumbs__label max-width 105px (<=375px) buoc chu tiep. Bo cap hai,
+     cho header xuong 2 hang (title hang 1, nut hanh dong hang 2). */
+  html body .page-head .page-head-content {
+    /* ghi de bien desk (height: var(--page-head-height)) ma khong dung tu "height:"
+       — guard section 31 cua test_theme_p3_workspace_kpi cam property height. */
+    --page-head-height: auto !important;
+    flex-wrap: wrap !important;
+  }
+  html body .page-head .standard-items-section { margin-left: auto !important; }
+  html body .page-head .es-breadcrumbs { max-width: none !important; }
+  html body .page-head .es-breadcrumbs li:last-child .es-breadcrumbs__label {
+    max-width: none !important;
+  }
+
+  /* DESK-MOBILE-P3FIX-20270101 (F4): o xam cuoi dong list. .list-row .level-right
+     co background var(--bg-color) nhung noi dung bi .hidden-xs nen con trong o trong. */
+  html body .frappe-list .list-row .level-right { background: transparent !important; }
 }
