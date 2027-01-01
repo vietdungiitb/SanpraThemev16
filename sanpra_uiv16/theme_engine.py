@@ -576,6 +576,15 @@ def clean_string_map(value, key_limit, value_limit=80):
     }
 
 
+def website_app_logo():
+    """Website Settings.app_logo (admin-set) - empty when unavailable."""
+    try:
+        getter = getattr(frappe, "get_website_settings", None)
+        return getter("app_logo") if callable(getter) else ""
+    except Exception:
+        return ""
+
+
 def legacy_config(settings):
     config = deepcopy(DEFAULT_CONFIG)
     mapping = {
@@ -606,7 +615,7 @@ def legacy_config(settings):
     if not isinstance(config["icon_rail_width"], int) or config["icon_rail_width"] < INT_RANGES["icon_rail_width"][0]:
         config["icon_rail_width"] = DEFAULT_CONFIG["icon_rail_width"]
     config["layout"] = clean_layout(getattr(settings, "studio_layout", ""))
-    config["company_logo"] = clean_url(getattr(settings, "logo", ""))
+    config["company_logo"] = clean_url(website_app_logo()) or clean_url(getattr(settings, "logo", ""))
     config["favicon"] = clean_url(getattr(settings, "favicon", ""))
     config["app_title"] = str(getattr(settings, "company_name", "") or "")
     config["tagline"] = str(getattr(settings, "tagline", "") or "")

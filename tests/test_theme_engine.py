@@ -429,6 +429,62 @@ class ThemeEngineTest(unittest.TestCase):
 
         self.assertEqual(result["company_logo"], "")
 
+    def test_legacy_config_prefers_website_app_logo_then_theme_logo(self):
+        original = getattr(ENGINE.frappe, "get_website_settings", None)
+        try:
+            # ca hai co -> uu tien app_logo (Website Settings)
+            ENGINE.frappe.get_website_settings = lambda key=None: (
+                "/files/app-logo.png" if key == "app_logo" else ""
+            )
+            config = ENGINE.legacy_config(
+                FakeSettings(logo="/assets/smart_edu_core/images/edusuccess.svg")
+            )
+            self.assertEqual(config["company_logo"], "/files/app-logo.png")
+
+            # chi logo (app_logo rong) -> fallback settings.logo
+            ENGINE.frappe.get_website_settings = lambda key=None: ""
+            config = ENGINE.legacy_config(
+                FakeSettings(logo="/assets/smart_edu_core/images/edusuccess.svg")
+            )
+            self.assertEqual(config["company_logo"], "/assets/smart_edu_core/images/edusuccess.svg")
+
+            # ca hai rong -> ""
+            config = ENGINE.legacy_config(FakeSettings(logo=""))
+            self.assertEqual(config["company_logo"], "")
+
+            # app_logo scheme sai + logo hop le -> clean_url tu choi app_logo, fallback logo
+            ENGINE.frappe.get_website_settings = lambda key=None: (
+                "javascript:alert(1)" if key == "app_logo" else ""
+            )
+            config = ENGINE.legacy_config(FakeSettings(logo="/files/good.png"))
+            self.assertEqual(config["company_logo"], "/files/good.png")
+
+            # get_website_settings nem loi -> fallback logo, khong crash
+            def boom(key=None):
+                raise RuntimeError("db down")
+
+            ENGINE.frappe.get_website_settings = boom
+            config = ENGINE.legacy_config(FakeSettings(logo="/files/fallback.png"))
+            self.assertEqual(config["company_logo"], "/files/fallback.png")
+        finally:
+            if original is None:
+                if hasattr(ENGINE.frappe, "get_website_settings"):
+                    delattr(ENGINE.frappe, "get_website_settings")
+            else:
+                ENGINE.frappe.get_website_settings = original
+
+        # get_website_settings khong ton tai -> fallback logo (khong crash)
+        had = hasattr(ENGINE.frappe, "get_website_settings")
+        original2 = getattr(ENGINE.frappe, "get_website_settings", None)
+        try:
+            if had:
+                delattr(ENGINE.frappe, "get_website_settings")
+            config = ENGINE.legacy_config(FakeSettings(logo="/files/only-logo.png"))
+            self.assertEqual(config["company_logo"], "/files/only-logo.png")
+        finally:
+            if had:
+                ENGINE.frappe.get_website_settings = original2
+
 
 if __name__ == "__main__":
     unittest.main()
