@@ -29,11 +29,24 @@ class MobileDeskP1RefactorTest(unittest.TestCase):
         self.assertIn("min-height: 44px !important", css)
         self.assertIn("font-size: 16px !important", css)
 
-    def test_hooks_bump_polish_it_nhat_v13(self):
+    def test_hooks_bump_polish_it_nhat_v14(self):
         hooks = HOOKS.read_text(encoding="utf-8")
         m = re.search(r"polish\.css\?v=(\d+)", hooks)
         self.assertIsNotNone(m)
-        self.assertGreaterEqual(int(m.group(1)), 13)
+        self.assertGreaterEqual(int(m.group(1)), 14)
+
+    def test_vong2_cascade_va_calendar_scroll(self):
+        # Filter phai dung selector dac hieu cao (thang rule nowrap cu trong
+        # chinh polish.css); calendar thang cuon ngang 700px; nut view wrap.
+        css = POLISH.read_text(encoding="utf-8")
+        self.assertIn(".layout-main-list .page-form .standard-filter-section", css)
+        self.assertIn(".filter-section { flex-wrap: wrap", css)
+        self.assertIn(".fc-view-harness", css)
+        self.assertIn("min-width: 700px !important", css)
+        self.assertIn(".es-tab-buttons", css)
+        self.assertIn(".es-button.ellipsis", css)
+        self.assertIn(".es-button.primary-action-menu", css)
+        self.assertIn("min-width: 120px !important", css)
 
 
 if __name__ == "__main__":

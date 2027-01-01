@@ -1288,7 +1288,10 @@ html body .modal .modal-header .btn-modal-close {
    o nhap dung chuan cham/doc; filter wrap khong tran; lich thang hien chu su kien.
    Do that tren staging 01/01: nut user o right=462px tren viewport 360 (overflow visible,
    scrollW 462 > clientW), .es-button cao 25px, input 11-14px, .standard-filter-section
-   flex nowrap, .fc-event nowrap ep trong cot ~32px. Chi scoped <=767.98px, khong dung z-index. */
+   flex nowrap, .fc-event nowrap ep trong cot ~32px. Chi scoped <=767.98px, khong dung z-index.
+   Vong 2 (do lai sau deploy vong 1): filter dung selector dac hieu cao de thang rule
+   nowrap cu trong chinh polish.css; calendar thang cuon ngang 700px (tien le week
+   min-width 1680px ben ERP) de chu su kien doc duoc, nut chuyen view wrap. */
 @media (max-width: 767.98px) {
   html body #st-top-toolbar {
     overflow-x: auto !important;
@@ -1298,27 +1301,42 @@ html body .modal .modal-header .btn-modal-close {
   html body #st-top-toolbar > * { flex-shrink: 0; }
   html body .es-button.primary-action,
   html body .es-button.icon-btn,
-  html body .es-button.page-back-button {
+  html body .es-button.page-back-button,
+  html body .es-button.ellipsis,
+  html body .es-button.primary-action-menu {
     min-height: 44px !important;
   }
-  html body .es-button.icon-btn { min-width: 44px !important; }
+  html body .es-button.icon-btn,
+  html body .es-button.ellipsis { min-width: 44px !important; }
   html body input,
   html body select,
   html body textarea { font-size: 16px !important; }
-  html body .standard-filter-section { flex-wrap: wrap !important; }
-  html body .standard-filter-section .frappe-control {
+  html body .layout-main-list .page-form .standard-filter-section,
+  html body .layout-main-list .page-form .filter-section { flex-wrap: wrap !important; }
+  html body .layout-main-list .page-form .standard-filter-section .frappe-control,
+  html body .layout-main-list .page-form .filter-section .frappe-control {
     flex: 1 1 140px !important;
     min-width: 0 !important;
   }
   html body .page-head { flex-wrap: wrap !important; }
-  html body .es-breadcrumbs__item { min-width: 0 !important; }
-  html body .fc-event {
-    white-space: normal !important;
-    overflow-wrap: break-word !important;
-    font-size: 11px !important;
-    line-height: 1.25 !important;
-    max-height: none !important;
+  html body .es-breadcrumbs__item {
+    min-width: 120px !important;
+    flex-shrink: 0 !important;
   }
-  html body .fc-toolbar,
-  html body .fc-header-toolbar { flex-wrap: wrap !important; }
+  html body .es-tab-buttons { flex-wrap: wrap !important; }
+  html body .fc .fc-view-harness { overflow-x: auto !important; }
+  html body .fc .fc-scrollgrid-sync-table { min-width: 700px !important; }
+  html body .fc table.fc-scrollgrid { min-width: 700px !important; }
+  html body .fc table.fc-col-header { min-width: 700px !important; }
+  html body .fc .fc-daygrid-event {
+    font-size: 11px !important;
+    margin: 2px 2px 0 !important;
+    padding: 4px 6px !important;
+    overflow-wrap: normal !important;
+  }
+  html body .fc .fc-timegrid-event {
+    font-size: 11px !important;
+    overflow-wrap: normal !important;
+  }
+  html body .fc .fc-event { white-space: normal !important; }
 }
