@@ -29,11 +29,18 @@ class MobileDeskP1RefactorTest(unittest.TestCase):
         self.assertIn("min-height: 44px !important", css)
         self.assertIn("font-size: 16px !important", css)
 
-    def test_hooks_bump_polish_it_nhat_v14(self):
+    def test_hooks_bump_polish_it_nhat_v15(self):
         hooks = HOOKS.read_text(encoding="utf-8")
         m = re.search(r"polish\.css\?v=(\d+)", hooks)
         self.assertIsNotNone(m)
-        self.assertGreaterEqual(int(m.group(1)), 14)
+        self.assertGreaterEqual(int(m.group(1)), 15)
+
+    def test_vong3_filter_scroll_va_pills(self):
+        # Page-form list cuon ngang (truong filter vuot toi duoc); hang chua
+        # .es-tab-buttons wrap de nut chuyen view khong bi cat mep.
+        css = POLISH.read_text(encoding="utf-8")
+        self.assertIn(".page-form.list-page-form", css)
+        self.assertIn(":has(> .es-tab-buttons)", css)
 
     def test_vong2_cascade_va_calendar_scroll(self):
         # Filter phai dung selector dac hieu cao (thang rule nowrap cu trong

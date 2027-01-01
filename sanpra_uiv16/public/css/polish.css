@@ -1318,6 +1318,13 @@ html body .modal .modal-header .btn-modal-close {
     flex: 1 1 140px !important;
     min-width: 0 !important;
   }
+  html body .layout-main-list .page-form.list-page-form {
+    overflow-x: auto !important;
+    scrollbar-width: none;
+  }
+  html body .layout-main-list .page-form.list-page-form::-webkit-scrollbar { display: none; }
+  html body .result .flex.items-center.gap-2:has(> .es-tab-buttons) { flex-wrap: wrap !important; }
+  html body .es-tab-buttons { flex: 1 1 100% !important; }
   html body .page-head { flex-wrap: wrap !important; }
   html body .es-breadcrumbs__item {
     min-width: 120px !important;
